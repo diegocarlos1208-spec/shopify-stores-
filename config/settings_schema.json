@@ -3,36 +3,88 @@
     "name": "theme_info",
     "theme_name": "Softbeat",
     "theme_version": "1.0.0",
-    "theme_author": "diegocarlos1208-spec"
+    "theme_author": "diegocarlos1208-spec",
+    "theme_documentation_url": "https://github.com/diegocarlos1208-spec/shopify-stores-",
+    "theme_support_url": "https://github.com/diegocarlos1208-spec/shopify-stores-/issues"
   },
   {
     "name": "Brand",
     "settings": [
-      { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Softbeat", "info": "Placeholder name. Used in the footer, page titles and logo text." },
-      { "type": "image_picker", "id": "logo", "label": "Logo (optional)", "info": "If empty, the brand name is shown as text." },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Softbeat",
+        "info": "Placeholder name. Used in the footer, page titles and logo text."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (optional)",
+        "info": "If empty, the brand name is shown as text."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
     ]
   },
   {
     "name": "Store product",
     "settings": [
-      { "type": "product", "id": "featured_product", "label": "Main product", "info": "Every call-to-action on the site sends people to this product's page. Leave blank to use the first product in your catalog." }
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Main product",
+        "info": "Every call-to-action on the site sends people to this product's page. Leave blank to use the first product in your catalog."
+      }
     ]
   },
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_black", "label": "Black", "default": "#171216" },
-      { "type": "color", "id": "color_burgundy", "label": "Burgundy (buttons)", "default": "#7b1237" },
-      { "type": "color", "id": "color_burgundy_deep", "label": "Deep burgundy", "default": "#4d0a22" },
-      { "type": "color", "id": "color_pink", "label": "Pink (accent)", "default": "#e987a9" },
-      { "type": "color", "id": "color_pink_soft", "label": "Soft pink (backgrounds)", "default": "#fde8ef" }
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Black",
+        "default": "#171216"
+      },
+      {
+        "type": "color",
+        "id": "color_burgundy",
+        "label": "Burgundy (buttons)",
+        "default": "#7b1237"
+      },
+      {
+        "type": "color",
+        "id": "color_burgundy_deep",
+        "label": "Deep burgundy",
+        "default": "#4d0a22"
+      },
+      {
+        "type": "color",
+        "id": "color_pink",
+        "label": "Pink (accent)",
+        "default": "#e987a9"
+      },
+      {
+        "type": "color",
+        "id": "color_pink_soft",
+        "label": "Soft pink (backgrounds)",
+        "default": "#fde8ef"
+      }
     ]
   },
   {
     "name": "Contact",
     "settings": [
-      { "type": "text", "id": "support_email", "label": "Support email (optional)", "info": "Shown in the footer if filled in. The contact page form works without it." }
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email (optional)",
+        "info": "Shown in the footer if filled in. The contact page form works without it."
+      }
     ]
   }
 ]
