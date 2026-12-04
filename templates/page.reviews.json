@@ -6,30 +6,7 @@
         "eyebrow": "Real moms",
         "heading": "What moms are saying",
         "intro": "Reviews are written by real customers."
-      },
-      "blocks": {
-        "t1": {
-          "type": "review",
-          "settings": {
-            "name": "TEST A.",
-            "rating": 5,
-            "text": "Temporary layout test review.",
-            "verified": true
-          }
-        },
-        "t2": {
-          "type": "review",
-          "settings": {
-            "name": "TEST B.",
-            "rating": 4,
-            "text": "Second temporary layout test review with a bit more text to wrap onto several lines and check the card layout."
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2"
-      ]
+      }
     },
     "cta": {
       "type": "cta-band",
@@ -37,7 +14,7 @@
         "style": "burgundy",
         "heading": "Ready for your own moment?",
         "button_label": "Feel closer today",
-        "note": "Free US shipping \u00b7 Easy 30-day returns"
+        "note": "Free US shipping · Easy 30-day returns"
       }
     }
   },
