@@ -469,7 +469,7 @@ input,textarea,select{font-size:16px}
   .gallery__main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:0;border-left:0;border-right:0;box-shadow:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .gallery__main::-webkit-scrollbar{display:none}
   .gallery__slide{position:relative;display:block;flex:0 0 100%;aspect-ratio:1/1;scroll-snap-align:center}
-  .gallery__main .badge{position:sticky;left:14px;top:14px;align-self:flex-start;margin:14px 0 0 14px;z-index:3;flex:0 0 auto;width:fit-content;margin-right:-100%}
+  .gallery__main .badge{display:none}
   .gallery__thumbs{padding:0 20px 4px;margin-top:10px}
   .gallery__thumb{flex-basis:64px;width:64px;height:64px}
   .pdp__title{font-size:clamp(1.7rem,7.4vw,2.1rem)}
