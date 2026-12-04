@@ -276,10 +276,9 @@ h3{font-size:1.25rem}
 
 /* Sticky shop bar (other pages) */
 .sbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(77,10,34,.5);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px))}
-body:not(.template-product):not(.template-cart) {padding-bottom:76px}
 
 /* Footer */
-.ftr{background:var(--black);color:#d9c3cb;padding:64px 0 28px;font-size:.9rem}
+.ftr{background:var(--black);color:#d9c3cb;padding:64px 0 104px;font-size:.9rem}
 .ftr__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:36px}
 .ftr h4{font-family:var(--font);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px}
 .ftr a{display:block;padding:4px 0;opacity:.85}
