@@ -349,4 +349,4 @@ html.cd-lock{overflow:hidden}
 /* Keep grid children from stretching the page on small screens */
 .pdp__grid>*,.story>*,.feat>*,.ftr__grid>*,.cards>*,.rv>*{min-width:0}
 @media (max-width:900px){.pdp__grid{grid-template-columns:minmax(0,1fr)}}
-html,body{overflow-x:hidden}
+body{overflow-x:clip}
