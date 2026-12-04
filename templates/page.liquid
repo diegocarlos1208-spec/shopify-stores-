@@ -1,0 +1,24 @@
+<section class="sec">
+  <div class="wrap wrap--narrow">
+    <h1 class="h1 center">{{ page.title }}</h1>
+    <div class="rte">{{ page.content }}</div>
+
+    {%- if page.handle == 'contact' -%}
+      {%- form 'contact', class: 'contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="note note--ok">Thank you. Your message is in and we'll reply by email.</p>
+        {%- else -%}
+          <p class="lead center">Questions about your order, shipping or anything else? Send us a message and we'll reply by email.</p>
+          {%- if form.errors -%}<p class="note note--err">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <label class="visually-hidden" for="ContactName">Name</label>
+          <input class="fld" id="ContactName" type="text" name="contact[name]" placeholder="Your name" autocomplete="name" value="{{ form.name }}">
+          <label class="visually-hidden" for="ContactEmail">Email</label>
+          <input class="fld" id="ContactEmail" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" required value="{{ form.email }}">
+          <label class="visually-hidden" for="ContactMessage">Message</label>
+          <textarea class="fld" id="ContactMessage" name="contact[body]" rows="6" placeholder="How can we help?" required>{{ form.body }}</textarea>
+          <button type="submit" class="btn btn--block">Send message</button>
+        {%- endif -%}
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>

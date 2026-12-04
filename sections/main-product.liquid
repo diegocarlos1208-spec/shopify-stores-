@@ -1,0 +1,158 @@
+{%- assign s = section.settings -%}
+{%- assign product_rating = product.metafields.reviews.rating.value -%}
+{%- assign product_rating_count = product.metafields.reviews.rating_count.value -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign percent_off = 0 -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  {%- assign diff = current_variant.compare_at_price | minus: current_variant.price -%}
+  {%- assign percent_off = diff | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
+{%- endif -%}
+
+<section class="pdp" id="pdp" data-section-id="{{ section.id }}">
+  <div class="wrap pdp__grid">
+
+    <div class="gallery" data-gallery>
+      <div class="gallery__main">
+        {%- if s.badge != blank -%}<span class="badge">{{ s.badge }}</span>{%- endif -%}
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media -%}
+            <div class="gallery__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ media.id }}">
+              {%- if media.media_type == 'image' -%}
+                {{ media | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400', sizes: '(min-width: 900px) 560px, 100vw', alt: media.alt | default: product.title }}
+              {%- else -%}
+                {{ media | media_tag: image_size: '1400x', controls: true }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="gallery__slide is-active"><div class="ph">{{ 'product-1' | placeholder_svg_tag }}</div></div>
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs" role="tablist">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb{% if forloop.first %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="Show photo {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp__info">
+      {%- if product_rating != blank -%}
+        <div class="pdp__rating">
+          {% assign rr = product_rating.rating | round %}{% render 'stars', rating: rr %}
+          <span>{{ product_rating.rating | round: 1 }}{%- if product_rating_count != blank %} &middot; {{ product_rating_count }} reviews{%- endif -%}</span>
+        </div>
+      {%- endif -%}
+
+      <h1 class="pdp__title">{{ product.title }}</h1>
+      {%- if s.headline != blank -%}<p class="pdp__headline">{{ s.headline }}</p>{%- endif -%}
+      {%- if s.subline != blank -%}<p class="pdp__sub">{{ s.subline }}</p>{%- endif -%}
+
+      <div class="price price--lg" data-price-box>
+        <span class="price__now" data-price-now>{{ current_variant.price | money }}</span>
+        <s class="price__was" data-price-was{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+        <span class="badge badge--save" data-price-save{% if percent_off == 0 %} hidden{% endif %}>Save {{ percent_off }}%</span>
+      </div>
+
+      {%- form 'product', product, id: 'product-form', class: 'pf', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+        {%- unless product.has_only_default_variant -%}
+          <fieldset class="opts">
+            <legend>Choose your option</legend>
+            {%- for variant in product.variants -%}
+              <label class="opt{% unless variant.available %} is-sold{% endunless %}">
+                <input type="radio" name="variant-radio" value="{{ variant.id }}"
+                  data-price="{{ variant.price }}" data-compare="{{ variant.compare_at_price | default: 0 }}"
+                  data-available="{{ variant.available }}" {% if variant.featured_media %}data-media="{{ variant.featured_media.id }}"{% endif %}
+                  {% if variant.id == current_variant.id %}checked{% endif %}>
+                <span class="opt__box">
+                  <span class="opt__t">{{ variant.title }}</span>
+                  <span class="opt__p">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
+                </span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endunless -%}
+
+        <div class="pf__row">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" data-qty-minus aria-label="Decrease">&minus;</button>
+            <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity" data-qty>
+            <button type="button" data-qty-plus aria-label="Increase">+</button>
+          </div>
+          <button type="submit" name="add" class="btn btn--lg pf__add" data-add {% unless current_variant.available %}disabled{% endunless %}>
+            <span data-add-label>{% if current_variant.available %}{{ s.button_label | default: 'Add to cart' }}{% else %}Sold out{% endif %}</span>
+          </button>
+        </div>
+        <p class="pf__error" data-form-error hidden></p>
+      {%- endform -%}
+
+      {%- if s.delivery_note != blank -%}
+        <p class="pdp__delivery">{% render 'icon', name: 'truck' %} <span>{{ s.delivery_note }}</span></p>
+      {%- endif -%}
+      {%- if s.trust_line != blank -%}<p class="pdp__trust">{{ s.trust_line }}</p>{%- endif -%}
+
+      {%- if s.show_payments -%}
+        <ul class="pay" aria-label="Accepted payments">
+          <li>Visa</li><li>Mastercard</li><li>Amex</li><li>Apple Pay</li><li>Google Pay</li><li>Shop Pay</li><li>PayPal</li>
+        </ul>
+      {%- endif -%}
+
+      <div class="acc">
+        {%- for block in section.blocks -%}
+          <details class="acc__item" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title }}</summary>
+            <div class="rte">
+              {%- if block.type == 'description' -%}{{ product.description }}{%- else -%}{{ block.settings.content }}{%- endif -%}
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="abar" data-abar aria-hidden="true">
+    <div class="wrap abar__wrap">
+      <div class="abar__info">
+        {%- if product.featured_media != blank -%}{{ product.featured_media | image_url: width: 120 | image_tag: class: 'abar__img', alt: '', loading: 'lazy' }}{%- endif -%}
+        <div class="abar__txt"><strong>{{ product.title }}</strong><span data-price-now-bar>{{ current_variant.price | money }}</span></div>
+      </div>
+      <button type="submit" form="product-form" name="add" class="btn abar__btn" data-add-bar {% unless current_variant.available %}disabled{% endunless %}>{{ s.button_label | default: 'Add to cart' }}</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Photo badge (optional)", "info": "Only use claims you can back up, like \"New\"." },
+    { "type": "text", "id": "headline", "label": "Emotional headline", "default": "Feel closer, between every appointment" },
+    { "type": "textarea", "id": "subline", "label": "Short line under it", "default": "Hear the moments you've been waiting for, from the comfort of home." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Ships within 1–2 business days" },
+    { "type": "text", "id": "trust_line", "label": "Trust line", "default": "Secure checkout · Easy 30-day returns · Real human support" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment methods", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Info row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Content.</p>" }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Product description",
+      "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Details" } ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<section class="notice">
+  <div class="wrap wrap--narrow">
+    <div class="notice__box">
+      <h3>{{ section.settings.heading }}</h3>
+      <div class="rte">{{ section.settings.text }}</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Notice",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Please note" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Notice text.</p>" }
+  ],
+  "presets": [{ "name": "Notice" }]
+}
+{% endschema %}

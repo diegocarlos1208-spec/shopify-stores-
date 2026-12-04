@@ -1,0 +1,38 @@
+{%- assign s = section.settings -%}
+{%- assign p = s.product | default: settings.featured_product | default: collections.all.products.first -%}
+<section class="sec sec--tint">
+  <div class="wrap">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="center">{{ s.heading }}</h2>{%- endif -%}
+    <div class="feat">
+      <a href="{{ p.url | default: routes.all_products_collection_url }}" class="feat__media">
+        {%- if s.badge != blank -%}<span class="badge">{{ s.badge }}</span>{%- endif -%}
+        {%- render 'media', image: p.featured_media, placeholder: 'product-1', sizes: '(min-width: 900px) 520px, 100vw' -%}
+      </a>
+      <div class="feat__info">
+        <h3 class="feat__title">{{ p.title | default: 'Your product' }}</h3>
+        <div class="price">
+          <span class="price__now">{{ p.price | default: 0 | money }}</span>
+          {%- if p.compare_at_price > p.price -%}<s class="price__was">{{ p.compare_at_price | money }}</s>{%- endif -%}
+        </div>
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        <a href="{{ p.url | default: routes.all_products_collection_url }}" class="btn btn--block">{{ s.button_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Blank = the main product from theme settings." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Moms' favorite" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "badge", "label": "Badge on the photo (optional)" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A gentle way to feel closer, whenever you need it.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "See details" }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

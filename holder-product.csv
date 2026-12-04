@@ -1,0 +1,2 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Image Src,Image Position,Gift Card,SEO Title,SEO Description,Status
+holder-product,Holder Product,<p>Placeholder product. Replace the title, price, description and photos.</p>,,,,,FALSE,Title,Default Title,,,,,deny,manual,49.99,,TRUE,TRUE,,,FALSE,,,draft

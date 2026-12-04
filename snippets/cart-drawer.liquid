@@ -1,0 +1,24 @@
+{%- comment -%} Slide-in cart. Filled and controlled by assets/theme.js {%- endcomment -%}
+<div class="cd" id="cart-drawer" aria-hidden="true">
+  <div class="cd__overlay" data-cd-close></div>
+  <aside class="cd__panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cd__head">
+      <h2 class="cd__title">Your cart <span class="cd__count" data-cd-count>{{ cart.item_count }}</span></h2>
+      <button type="button" class="cd__x" data-cd-close aria-label="Close cart">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="cd__body" data-cd-items></div>
+    <div class="cd__empty" data-cd-empty hidden>
+      <p>Your cart is empty.</p>
+      <button type="button" class="btn btn--ghost" data-cd-close>Keep browsing</button>
+    </div>
+    <div class="cd__foot" data-cd-foot hidden>
+      <div class="cd__sub"><span>Subtotal</span><strong data-cd-subtotal>{{ cart.total_price | money }}</strong></div>
+      <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--block">Check out</button></form>
+      <ul class="cd__trust">
+        <li>{% render 'icon', name: 'lock' %} Secure checkout</li>
+        <li>{% render 'icon', name: 'return' %} Easy returns</li>
+      </ul>
+      <p class="cd__note">Taxes and shipping calculated at checkout</p>
+    </div>
+  </aside>
+</div>

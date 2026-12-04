@@ -1,0 +1,19 @@
+{
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "home": { "type": "link", "settings": { "label": "Home", "target": "home" } },
+        "shop": { "type": "link", "settings": { "label": "Shop", "target": "product" } },
+        "reviews": { "type": "link", "settings": { "label": "Reviews", "target": "reviews" } },
+        "faqs": { "type": "link", "settings": { "label": "FAQs", "target": "faqs" } },
+        "contact": { "type": "link", "settings": { "label": "Contact", "target": "contact" } }
+      },
+      "block_order": ["home", "shop", "reviews", "faqs", "contact"],
+      "settings": { "announcement": "Free US shipping · Easy 30-day returns" }
+    }
+  },
+  "order": ["header"]
+}

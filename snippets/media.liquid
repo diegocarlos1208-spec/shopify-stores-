@@ -1,0 +1,8 @@
+{%- comment -%}
+  Image or a soft pink placeholder. Usage: {% render 'media', image: block.settings.image, placeholder: 'lifestyle-1', sizes: '(min-width: 900px) 50vw, 100vw' %}
+{%- endcomment -%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: sizes | default: '100vw', alt: image.alt }}
+{%- else -%}
+  <div class="ph">{{ placeholder | default: 'image' | placeholder_svg_tag }}</div>
+{%- endif -%}

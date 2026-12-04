@@ -1,0 +1,312 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "headline": "Feel closer, between every appointment",
+        "subline": "Hear the moments you've been waiting for, from the comfort of home.",
+        "button_label": "Add to cart",
+        "delivery_note": "Ships within 1–2 business days",
+        "trust_line": "Secure checkout · Easy 30-day returns · Real human support",
+        "show_payments": true
+      },
+      "blocks": {
+        "b0": {
+          "type": "accordion",
+          "settings": {
+            "title": "What's included?",
+            "content": "<p>[Add what's in the box]</p>"
+          }
+        },
+        "b1": {
+          "type": "description",
+          "settings": {
+            "title": "Details"
+          }
+        },
+        "b2": {
+          "type": "accordion",
+          "settings": {
+            "title": "How does it work?",
+            "content": "<p>Get comfortable, follow the simple guide that comes with your order, and take your time. A little patience goes a long way.</p>"
+          }
+        },
+        "b3": {
+          "type": "accordion",
+          "settings": {
+            "title": "Our bonding promise",
+            "content": "<p>Made for personal bonding and reassurance only. It is not a medical device and does not replace prenatal care, medical advice, diagnosis or treatment. Always speak with your healthcare provider about any concern.</p>"
+          }
+        },
+        "b4": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>Orders ship within 1–2 business days, and you'll get a tracking email as soon as yours is on its way. Not right for you? You have 30 days to start a return.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free US shipping",
+            "text": "On every order"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure payments",
+            "text": "Encrypted checkout"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real human support",
+            "text": "We reply within 1–2 business days"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy 30-day returns",
+            "text": "No stress, no fuss"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "wait": {
+      "type": "story",
+      "settings": {
+        "image_side": "right",
+        "background": "pink",
+        "eyebrow": "Because the wait is hard",
+        "heading": "Some nights, the wait between appointments feels endless.",
+        "text": "<p>You're tired, you're hopeful, you're a little bit worried, and you just want to be close to your baby. That's love, and it deserves a quiet moment of its own.</p>"
+      }
+    },
+    "closer": {
+      "type": "story",
+      "settings": {
+        "image_side": "left",
+        "background": "white",
+        "eyebrow": "Feel closer, instantly",
+        "heading": "A sound you'll remember long after.",
+        "text": "<p>Sit back, breathe slowly, and let the world go quiet. Whether it's your first baby or your third, these small moments become the memories you keep.</p><p>And because it's easy to share, your partner can be right there with you.</p>"
+      }
+    },
+    "gift": {
+      "type": "story",
+      "settings": {
+        "image_side": "right",
+        "background": "pink",
+        "eyebrow": "The gift she'll remember",
+        "heading": "Give her a moment she'll never forget.",
+        "text": "<p>Baby showers, birthdays, or just because. A thoughtful gift for any mom-to-be who wants to feel more connected to her little one.</p>",
+        "button_label": "Give the gift"
+      }
+    },
+    "compare": {
+      "type": "compare",
+      "settings": {
+        "eyebrow": "Why moms choose us",
+        "heading": "The difference you can feel",
+        "others_label": "Typical alternatives"
+      },
+      "blocks": {
+        "b0": {
+          "type": "row",
+          "settings": {
+            "label": "Simple, step-by-step guide",
+            "others_yes": false
+          }
+        },
+        "b1": {
+          "type": "row",
+          "settings": {
+            "label": "Friendly human support",
+            "others_yes": false
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "label": "Easy 30-day returns",
+            "others_yes": false
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "label": "Free shipping within the US",
+            "others_yes": false
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "steps": {
+      "type": "cards",
+      "settings": {
+        "style": "numbered",
+        "background": "white",
+        "eyebrow": "Easy as 1-2-3",
+        "heading": "Three quiet minutes, just you and baby."
+      },
+      "blocks": {
+        "b0": {
+          "type": "card",
+          "settings": {
+            "title": "Get comfortable",
+            "text": "Find a calm, cozy spot, settle in, and take a slow breath."
+          }
+        },
+        "b1": {
+          "type": "card",
+          "settings": {
+            "title": "Take your time",
+            "text": "Follow the simple guide that comes with your order. A little patience goes a long way."
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "title": "Listen and share",
+            "text": "Soak in the moment, then let the people you love share it with you."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews-preview",
+      "settings": {
+        "eyebrow": "Real moms",
+        "heading": "What moms are saying"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "background": "pink",
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "open_first": true,
+        "contact_text": "Still wondering about something?"
+      },
+      "blocks": {
+        "b0": {
+          "type": "qa",
+          "settings": {
+            "question": "What is it, exactly?",
+            "answer": "<p>It's a simple handheld device designed to help you share quiet moments of connection with your baby, right from home. The product page walks you through everything.</p>"
+          }
+        },
+        "b1": {
+          "type": "qa",
+          "settings": {
+            "question": "Is it a medical device?",
+            "answer": "<p>No. It is made for personal bonding and reassurance only. It is <strong>not a medical device</strong> and does not replace prenatal visits, medical advice, diagnosis or treatment. Please keep every appointment your provider recommends, and call them about any concern.</p>"
+          }
+        },
+        "b2": {
+          "type": "qa",
+          "settings": {
+            "question": "When can I start using it?",
+            "answer": "<p>Every pregnancy is different, and what you can hear depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
+          }
+        },
+        "b3": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I can't find anything the first time?",
+            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, stay relaxed and patient, and check in with your provider if you're ever worried.</p>"
+          }
+        },
+        "b4": {
+          "type": "qa",
+          "settings": {
+            "question": "How fast will my order arrive?",
+            "answer": "<p>Orders ship within 1–2 business days. You'll get a tracking email as soon as your order is on its way.</p>"
+          }
+        },
+        "b5": {
+          "type": "qa",
+          "settings": {
+            "question": "What if it isn't right for me?",
+            "answer": "<p>You have 30 days to start a return. Just contact us and we'll walk you through it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "notice": {
+      "type": "notice",
+      "settings": {
+        "heading": "Important medical notice",
+        "text": "<p>This product is <strong>not a medical device</strong> and should never replace professional medical advice, diagnosis or treatment. It is intended for personal bonding and reassurance only. Please speak with your doctor or midwife about any concern during pregnancy, and keep all of your recommended appointments.</p>"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "black",
+        "heading": "Ready to feel closer?",
+        "text": "Your baby, your moment, your pace.",
+        "button_label": "Feel closer today",
+        "note": "Free US shipping · Easy 30-day returns"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "trust",
+    "wait",
+    "closer",
+    "gift",
+    "compare",
+    "steps",
+    "reviews",
+    "faq",
+    "notice",
+    "cta"
+  ]
+}

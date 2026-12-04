@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+<section class="sec">
+  <div class="wrap wrap--narrow">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2 class="center">{{ s.heading }}</h2>
+    <div class="cmp" role="table">
+      <div class="cmp__row cmp__head" role="row"><span></span><span class="cmp__us">{{ settings.brand_name | default: shop.name }}</span><span>{{ s.others_label }}</span></div>
+      {%- for block in section.blocks -%}
+        <div class="cmp__row" role="row" {{ block.shopify_attributes }}>
+          <span>{{ block.settings.label }}</span>
+          <span class="cmp__us">{% render 'icon', name: 'check' %}</span>
+          <span class="cmp__no">{% if block.settings.others_yes %}{% render 'icon', name: 'check' %}{% else %}{% render 'icon', name: 'x' %}{% endif %}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why moms choose us" },
+    { "type": "text", "id": "others_label", "label": "Other column label", "default": "Others" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Feature" },
+        { "type": "checkbox", "id": "others_yes", "label": "Others have it too", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Comparison" }]
+}
+{% endschema %}

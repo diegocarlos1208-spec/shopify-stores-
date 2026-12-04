@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+{%- capture cta_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+{%- assign cta_url = cta_url | strip -%}
+<section class="sec {% if s.background == 'pink' %}sec--tint{% elsif s.background == 'burgundy' %}sec--burgundy{% endif %}">
+  <div class="wrap story story--{{ s.image_side }}">
+    <div class="story__media">{% render 'media', image: s.image, placeholder: 'lifestyle-2', sizes: '(min-width: 900px) 560px, 100vw' %}</div>
+    <div class="story__text">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="checks">
+          {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ block.settings.text }}</span></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}<a href="{{ cta_url }}" class="btn">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo + story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Without one, a soft pink placeholder is shown." },
+    { "type": "select", "id": "image_side", "label": "Photo position", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [
+      { "value": "white", "label": "White" }, { "value": "pink", "label": "Soft pink" }, { "value": "burgundy", "label": "Burgundy" }
+    ] },
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label (goes to the product page)" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Check-mark line", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Point" } ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Photo + story" }]
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+{%- capture product_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+{%- assign product_url = product_url | strip -%}
+{%- assign brand = settings.brand_name | default: shop.name -%}
+
+{%- if section.settings.announcement != blank -%}
+  <div class="announce">{{ section.settings.announcement }}</div>
+{%- endif -%}
+
+<header class="hdr">
+  <div class="hdr__bar wrap">
+    <button type="button" class="hdr__burger" data-nav-toggle aria-label="Menu" aria-expanded="false">{% render 'icon', name: 'menu' %}</button>
+
+    <nav class="hdr__nav" id="site-nav" aria-label="Main">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          case block.settings.target
+            when 'home'
+              assign href = routes.root_url
+            when 'product'
+              assign href = product_url
+            when 'reviews'
+              assign href = routes.root_url | append: 'pages/reviews'
+            when 'faqs'
+              assign href = routes.root_url | append: 'pages/faqs'
+            when 'contact'
+              assign href = routes.root_url | append: 'pages/contact'
+            else
+              assign href = block.settings.custom_url
+          endcase
+        -%}
+        <a href="{{ href }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ brand }} home">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 400 | image_tag: class: 'logo__img', alt: brand }}
+      {%- else -%}
+        <span class="logo__text">{{ brand }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="hdr__icons">
+      <button type="button" class="hdr__cart" data-cd-open aria-label="Open cart">
+        {% render 'icon', name: 'cart' %}
+        <span class="hdr__count{% if cart.item_count == 0 %} is-zero{% endif %}" data-cd-count>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement bar", "default": "Free US shipping · Easy 30-day returns" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Home" },
+        { "type": "select", "id": "target", "label": "Goes to", "default": "home", "options": [
+          { "value": "home", "label": "Home page" },
+          { "value": "product", "label": "Product page" },
+          { "value": "reviews", "label": "Reviews page (/pages/reviews)" },
+          { "value": "faqs", "label": "FAQs page (/pages/faqs)" },
+          { "value": "contact", "label": "Contact page (/pages/contact)" },
+          { "value": "custom", "label": "Custom link" }
+        ] },
+        { "type": "url", "id": "custom_url", "label": "Custom link" }
+      ]
+    }
+  ],
+  "max_blocks": 7
+}
+{% endschema %}

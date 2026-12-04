@@ -1,0 +1,26 @@
+<section class="sec">
+  <div class="wrap wrap--narrow">
+    <h1 class="h1 center">{{ 'cart.general.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <p class="lead center">{{ 'cart.general.empty' | t }}</p>
+      <div class="center"><a href="{% render 'shop-url', section_product: nil %}" class="btn">Keep browsing</a></div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        {%- for item in cart.items -%}
+          <div class="cart-row">
+            <div><div class="cart-row__t">{{ item.product.title }}</div>{%- unless item.product.has_only_default_variant -%}<div class="cart-row__v">{{ item.variant.title }}</div>{%- endunless -%}</div>
+            <div class="cart-row__r">
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="cart-row__q" aria-label="Quantity">
+              <strong>{{ item.final_line_price | money }}</strong>
+            </div>
+          </div>
+        {%- endfor -%}
+        <div class="cart-foot"><span>{{ 'cart.general.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div>
+        <div class="cart-actions">
+          <button type="submit" name="update" class="btn btn--ghost">Update</button>
+          <button type="submit" name="checkout" class="btn">{{ 'cart.general.checkout' | t }}</button>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>

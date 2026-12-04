@@ -1,0 +1,14 @@
+{%- comment -%} Usage: {% render 'review-card', block: block %} {%- endcomment -%}
+<article class="rc{% if block.settings.photo != blank %} rc--photo{% endif %}" {{ block.shopify_attributes }}>
+  <div class="rc__body">
+    <header class="rc__head">
+      <strong>{{ block.settings.name }}</strong>
+      {%- if block.settings.verified -%}<span class="rc__ver">{% render 'icon', name: 'check' %} Verified buyer</span>{%- endif -%}
+    </header>
+    {% render 'stars', rating: block.settings.rating %}
+    <p>{{ block.settings.text }}</p>
+  </div>
+  {%- if block.settings.photo != blank -%}
+    <div class="rc__photo">{{ block.settings.photo | image_url: width: 500 | image_tag: loading: 'lazy', alt: block.settings.name, widths: '250, 500', sizes: '200px' }}</div>
+  {%- endif -%}
+</article>

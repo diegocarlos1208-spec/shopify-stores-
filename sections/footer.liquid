@@ -1,0 +1,65 @@
+{%- assign brand = settings.brand_name | default: shop.name -%}
+{%- capture product_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+{%- assign product_url = product_url | strip -%}
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <div class="logo__text logo__text--light">{{ brand }}</div>
+      <p>{{ section.settings.blurb }}</p>
+      {%- if settings.support_email != blank -%}<p><a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a></p>{%- endif -%}
+    </div>
+
+    <div class="ftr__col">
+      <h4>Shop</h4>
+      <a href="{{ product_url }}">{{ section.settings.shop_label | default: 'Shop now' }}</a>
+      <a href="{{ routes.root_url }}pages/reviews">Reviews</a>
+      <a href="{{ routes.root_url }}pages/faqs">FAQs</a>
+    </div>
+
+    <div class="ftr__col">
+      <h4>Help</h4>
+      <a href="{{ routes.root_url }}pages/contact">Contact us</a>
+      <a href="{{ routes.root_url }}policies/shipping-policy">Shipping policy</a>
+      <a href="{{ routes.root_url }}policies/refund-policy">Return &amp; refund policy</a>
+    </div>
+
+    <div class="ftr__col ftr__news">
+      <h4>{{ section.settings.news_heading }}</h4>
+      <p>{{ section.settings.news_text }}</p>
+      {%- form 'customer', class: 'ftr__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="ftr__ok">Thank you for subscribing.</p>
+        {%- else -%}
+          <label class="visually-hidden" for="FtrEmail">Email</label>
+          <input id="FtrEmail" class="fld" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
+          <button type="submit" class="btn btn--light btn--block">Sign up</button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+
+  <div class="wrap ftr__fine">
+    {%- if section.settings.disclaimer != blank -%}<p>{{ section.settings.disclaimer }}</p>{%- endif -%}
+    <ul class="ftr__legal">
+      <li><a href="{{ routes.root_url }}policies/privacy-policy">Privacy</a></li>
+      <li><a href="{{ routes.root_url }}policies/terms-of-service">Terms</a></li>
+      <li><a href="{{ routes.root_url }}policies/refund-policy">Refunds</a></li>
+      <li><a href="{{ routes.root_url }}policies/shipping-policy">Shipping</a></li>
+    </ul>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ brand }}. All rights reserved.</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "blurb", "label": "Short blurb", "default": "Made for the moments between appointments, and for every mom who wants to feel a little closer." },
+    { "type": "text", "id": "shop_label", "label": "Shop link label", "default": "Shop now" },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "Stay connected" },
+    { "type": "textarea", "id": "news_text", "label": "Newsletter text", "default": "Be the first to hear about new arrivals and offers." },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "Our products are intended for personal bonding and reassurance only. They are not medical devices and do not replace professional medical care, diagnosis or treatment. Always speak with your healthcare provider about any concerns during pregnancy." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "wall": {
+      "type": "reviews-wall",
+      "settings": {
+        "eyebrow": "Real moms",
+        "heading": "What moms are saying",
+        "intro": "Reviews are written by real customers."
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "burgundy",
+        "heading": "Ready for your own moment?",
+        "button_label": "Feel closer today",
+        "note": "Free US shipping · Easy 30-day returns"
+      }
+    }
+  },
+  "order": [
+    "wall",
+    "cta"
+  ]
+}

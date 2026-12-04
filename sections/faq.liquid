@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="sec {% if s.background == 'pink' %}sec--tint{% endif %}" id="faq">
+  <div class="wrap wrap--narrow">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2 class="center">{{ s.heading }}</h2>
+    {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        <details class="faq__item" {% if forloop.first and s.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+    {%- if s.contact_text != blank -%}
+      <p class="faq__more">{{ s.contact_text }} <a href="{{ routes.root_url }}pages/contact">Contact us</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "pink", "options": [{ "value": "white", "label": "White" }, { "value": "pink", "label": "Soft pink" }] },
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true },
+    { "type": "text", "id": "contact_text", "label": "Line above the contact link", "default": "Still wondering about something?" }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ" }]
+}
+{% endschema %}

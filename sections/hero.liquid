@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+{%- capture cta_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+{%- assign cta_url = cta_url | strip -%}
+<section class="hero">
+  <div class="hero__bg{% if s.image == blank %} hero__bg--soft{% endif %}">
+    {%- if s.image != blank -%}{{ s.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: s.image.alt }}{%- endif -%}
+  </div>
+  <div class="wrap hero__wrap">
+    <div class="hero__card">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1>{{ s.heading }}</h1>
+      {%- if s.text != blank -%}<p class="hero__text">{{ s.text }}</p>{%- endif -%}
+      <a href="{{ cta_url }}" class="btn btn--lg">{{ s.button_label }}</a>
+      {%- if s.note != blank -%}<p class="hero__note">{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background photo", "info": "Optional. Without one, a soft pink-to-burgundy gradient is shown." },
+    { "type": "text", "id": "eyebrow", "label": "Small line above the headline" },
+    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Every heartbeat is a moment worth hearing." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "For the long days between appointments, when all you want is to feel close to them." },
+    { "type": "text", "id": "button_label", "label": "Button label (goes to the product page)", "default": "Shop now" },
+    { "type": "text", "id": "note", "label": "Small note under the button" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

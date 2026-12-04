@@ -1,0 +1,25 @@
+{%- assign s = section.settings -%}
+{%- capture cta_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+{%- assign cta_url = cta_url | strip -%}
+<section class="band band--{{ s.style }}">
+  <div class="wrap band__wrap">
+    <h2>{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+    <a href="{{ cta_url }}" class="btn btn--lg btn--light">{{ s.button_label }}</a>
+    {%- if s.note != blank -%}<p class="band__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Call-to-action band",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "burgundy", "options": [{ "value": "burgundy", "label": "Burgundy" }, { "value": "black", "label": "Black" }] },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label (goes to the product page)", "default": "Shop now" },
+    { "type": "text", "id": "note", "label": "Small note under the button" }
+  ],
+  "presets": [{ "name": "Call-to-action band" }]
+}
+{% endschema %}

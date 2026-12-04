@@ -1,0 +1,18 @@
+{%- comment -%}
+  Sticky bottom bar on every page except the product page and cart. The product page has its own
+  add-to-cart bar inside sections/main-product.liquid. Every button sends people to the product page.
+{%- endcomment -%}
+{%- if template.name != 'product' and template.name != 'cart' and template.name != 'password' and template.name != 'gift_card' -%}
+  {%- capture cta_url -%}{%- render 'shop-url', section_product: nil -%}{%- endcapture -%}
+  {%- assign cta_url = cta_url | strip -%}
+  {%- assign sp = settings.featured_product | default: collections.all.products.first -%}
+  {%- if sp != blank -%}
+    <div class="sbar" id="sticky-cta">
+      <div class="sbar__info">
+        {%- if sp.featured_media != blank -%}{{ sp.featured_media | image_url: width: 120 | image_tag: class: 'sbar__img', alt: sp.title, loading: 'lazy' }}{%- endif -%}
+        <div class="sbar__txt"><strong>{{ sp.title }}</strong><span>{{ sp.price | money }}</span></div>
+      </div>
+      <a class="btn sbar__btn" href="{{ cta_url }}">Shop now</a>
+    </div>
+  {%- endif -%}
+{%- endif -%}
