@@ -1,0 +1,14 @@
+{
+  "product": {
+    "title": "Baby Heartbeat Monitor",
+    "handle": "baby-heartbeat-monitor",
+    "status": "DRAFT",
+    "vendor": "Softbeat",
+    "productType": "Baby Heartbeat Monitor",
+    "tags": ["pregnancy", "baby heartbeat", "gift for expecting moms"],
+    "descriptionHtml": "<p>A hand-held baby heartbeat monitor with a 3.0 MHz probe, a clear LCD heart-rate (BPM) display and a built-in speaker, made for quiet moments of connection at home.</p><ul><li>3.0 MHz probe for clear, steady listening</li><li>Easy-to-read LCD display with a heart-rate (BPM) readout and battery indicator</li><li>Built-in speaker, plus a 3.5 mm headphone jack for private listening</li><li>Simple controls: one button for power, one for volume</li></ul><p><strong>In the box:</strong> hand-held monitor with 3.0 MHz probe, user manual. Runs on AA batteries and works best with ultrasound gel (both sold separately).</p><p><em>Not a medical device. For personal bonding and reassurance only. It does not replace prenatal care, medical advice, diagnosis or treatment.</em></p>",
+    "productOptions": [{ "name": "Color", "values": [{ "name": "Pink" }] }]
+  },
+  "variant": { "price": "39.99", "color": "Pink", "requiresShipping": true, "taxable": true },
+  "notes": "Price is a placeholder. Confirm box contents (batteries, gel) and add photos from TeamDrop before publishing."
+}
