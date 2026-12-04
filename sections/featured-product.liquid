@@ -1,22 +1,34 @@
 {%- assign s = section.settings -%}
 {%- assign p = s.product | default: settings.featured_product | default: collections.all.products.first -%}
+{%- capture cta_url -%}{%- render 'shop-url', section_product: s.product -%}{%- endcapture -%}
+{%- assign cta_url = cta_url | strip -%}
 <section class="sec sec--tint">
   <div class="wrap">
     {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
     {%- if s.heading != blank -%}<h2 class="center">{{ s.heading }}</h2>{%- endif -%}
     <div class="feat">
-      <a href="{{ p.url | default: routes.all_products_collection_url }}" class="feat__media">
+      <a href="{{ cta_url }}" class="feat__media">
         {%- if s.badge != blank -%}<span class="badge">{{ s.badge }}</span>{%- endif -%}
-        {%- render 'media', image: p.featured_media, placeholder: 'product-1', sizes: '(min-width: 900px) 520px, 100vw' -%}
+        {%- if settings.use_holder -%}
+          {%- if settings.holder_image_url != blank -%}<img src="{{ settings.holder_image_url }}" alt="{{ settings.holder_title }}" loading="lazy" referrerpolicy="no-referrer">{%- else -%}<div class="ph">{{ 'product-1' | placeholder_svg_tag }}</div>{%- endif -%}
+        {%- else -%}
+          {%- render 'media', image: p.featured_media, placeholder: 'product-1', sizes: '(min-width: 900px) 520px, 100vw' -%}
+        {%- endif -%}
       </a>
       <div class="feat__info">
-        <h3 class="feat__title">{{ p.title | default: 'Your product' }}</h3>
-        <div class="price">
-          <span class="price__now">{{ p.price | default: 0 | money }}</span>
-          {%- if p.compare_at_price > p.price -%}<s class="price__was">{{ p.compare_at_price | money }}</s>{%- endif -%}
-        </div>
-        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
-        <a href="{{ p.url | default: routes.all_products_collection_url }}" class="btn btn--block">{{ s.button_label }}</a>
+        {%- if settings.use_holder -%}
+          <h3 class="feat__title">{{ settings.holder_title }}</h3>
+          <div class="price"><span class="price__now">{{ settings.holder_price }}</span>{%- if settings.holder_compare != blank -%}<s class="price__was">{{ settings.holder_compare }}</s>{%- endif -%}</div>
+          <div class="rte"><p>{{ settings.holder_short }}</p></div>
+        {%- else -%}
+          <h3 class="feat__title">{{ p.title | default: 'Your product' }}</h3>
+          <div class="price">
+            <span class="price__now">{{ p.price | default: 0 | money }}</span>
+            {%- if p.compare_at_price > p.price -%}<s class="price__was">{{ p.compare_at_price | money }}</s>{%- endif -%}
+          </div>
+          {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        {%- endif -%}
+        <a href="{{ cta_url }}" class="btn btn--block">{{ s.button_label }}</a>
       </div>
     </div>
   </div>

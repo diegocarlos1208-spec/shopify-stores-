@@ -42,6 +42,61 @@
     ]
   },
   {
+    "name": "Holder product (mock)",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_holder",
+        "label": "Use the built-in holder product",
+        "default": true,
+        "info": "While on, the whole site shows a placeholder product that does not exist in Shopify, and every button goes to the holder page. Turn it off once the real product is added."
+      },
+      {
+        "type": "text",
+        "id": "holder_url",
+        "label": "Holder product page link",
+        "default": "/pages/contact?view=holder",
+        "info": "Mock link. Real products use their own product page."
+      },
+      {
+        "type": "text",
+        "id": "holder_title",
+        "label": "Holder product name",
+        "default": "Baby Heartbeat Monitor"
+      },
+      {
+        "type": "text",
+        "id": "holder_price",
+        "label": "Holder price",
+        "default": "$39.99"
+      },
+      {
+        "type": "text",
+        "id": "holder_compare",
+        "label": "Holder compare-at price (optional)"
+      },
+      {
+        "type": "text",
+        "id": "holder_color",
+        "label": "Holder color option",
+        "default": "Pink"
+      },
+      {
+        "type": "text",
+        "id": "holder_image_url",
+        "label": "Holder first image (link)",
+        "default": "https://ae-pic-a1.aliexpress-media.com/kf/H2457d1e11c5c49b396d56ec995ef8678G.jpg_960x960q75.jpg_.avif",
+        "info": "Reference image only. Replace with your supplier's photo."
+      },
+      {
+        "type": "textarea",
+        "id": "holder_short",
+        "label": "Holder short description",
+        "default": "A hand-held listener with a 3.0 MHz probe, a clear LCD heart-rate display and a built-in speaker, made for quiet moments at home."
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {

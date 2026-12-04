@@ -117,6 +117,14 @@
     });
 
     if (!form) return;
+    if (root.hasAttribute('data-holder')) {
+      // Mock product: no checkout. Quantity still works; the button just shows the note.
+      var q = form.querySelector('[data-qty]'), mi = form.querySelector('[data-qty-minus]'), pl = form.querySelector('[data-qty-plus]'), er = form.querySelector('[data-form-error]');
+      if (mi) mi.addEventListener('click', function () { q.value = Math.max(1, (parseInt(q.value, 10) || 1) - 1); });
+      if (pl) pl.addEventListener('click', function () { q.value = (parseInt(q.value, 10) || 1) + 1; });
+      form.addEventListener('submit', function (e) { e.preventDefault(); if (er) er.hidden = false; });
+      return;
+    }
     var idEl = form.querySelector('[data-variant-id]');
     var qtyEl = form.querySelector('[data-qty]');
     var addBtns = [form.querySelector('[data-add]'), document.querySelector('[data-add-bar]')];

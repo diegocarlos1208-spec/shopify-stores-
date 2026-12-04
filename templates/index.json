@@ -83,19 +83,19 @@
         "b0": {
           "type": "point",
           "settings": {
-            "text": "Simple to use from the very first try"
+            "text": "A clear LCD display shows the heart-rate readout"
           }
         },
         "b1": {
           "type": "point",
           "settings": {
-            "text": "Made for cozy moments at home"
+            "text": "Built-in speaker, plus a headphone jack for private listening"
           }
         },
         "b2": {
           "type": "point",
           "settings": {
-            "text": "Easy to share with your partner, family and friends"
+            "text": "Easy to hold, with simple power and volume controls"
           }
         }
       },
@@ -119,21 +119,21 @@
           "type": "card",
           "settings": {
             "title": "Get comfortable",
-            "text": "Find a calm, cozy spot, settle in, and take a slow breath."
+            "text": "Find a calm, cozy spot, settle in, and apply a generous amount of ultrasound gel to your lower belly."
           }
         },
         "b1": {
           "type": "card",
           "settings": {
-            "title": "Take your time",
-            "text": "Follow the simple guide that comes with your order. A little patience goes a long way."
+            "title": "Find the rhythm",
+            "text": "Long-press the power button, place the probe low on your belly, and move it slowly until you hear a steady beat."
           }
         },
         "b2": {
           "type": "card",
           "settings": {
             "title": "Listen and share",
-            "text": "Soak in the moment, then let the people you love share it with you."
+            "text": "Turn the volume up for the room, or plug in headphones for a moment that's just yours."
           }
         }
       },
@@ -244,7 +244,7 @@
           "type": "qa",
           "settings": {
             "question": "What is it, exactly?",
-            "answer": "<p>It's a simple handheld device designed to help you share quiet moments of connection with your baby, right from home. The product page walks you through everything.</p>"
+            "answer": "<p>It's a hand-held baby heartbeat monitor with a 3.0 MHz probe, a clear LCD heart-rate display and a built-in speaker. It's made for quiet, personal moments of connection from home.</p>"
           }
         },
         "b1": {
@@ -257,25 +257,39 @@
         "b2": {
           "type": "qa",
           "settings": {
-            "question": "When can I start using it?",
-            "answer": "<p>Every pregnancy is different, and what you can hear depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
+            "question": "What's in the box?",
+            "answer": "<p>A hand-held monitor with a 3.0 MHz probe and a user manual. It runs on AA batteries and works best with ultrasound gel, which are not included.</p>"
           }
         },
         "b3": {
           "type": "qa",
           "settings": {
-            "question": "What if I can't find anything the first time?",
-            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, stay relaxed and patient, and check in with your provider if you're ever worried.</p>"
+            "question": "When can I start using it?",
+            "answer": "<p>Many moms start to hear a heartbeat from around 12 weeks, but every pregnancy is different. It depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
           }
         },
         "b4": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I can't find anything the first time?",
+            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, move the probe slowly, stay relaxed, and check in with your provider if you're ever worried.</p>"
+          }
+        },
+        "b5": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I listen privately or share the moment?",
+            "answer": "<p>Both. There's a built-in speaker for sharing with your partner and family, and a 3.5 mm headphone jack for listening on your own.</p>"
+          }
+        },
+        "b6": {
           "type": "qa",
           "settings": {
             "question": "How fast will my order arrive?",
             "answer": "<p>Orders ship within 1–2 business days. You'll get a tracking email as soon as your order is on its way.</p>"
           }
         },
-        "b5": {
+        "b7": {
           "type": "qa",
           "settings": {
             "question": "What if it isn't right for me?",
@@ -289,7 +303,9 @@
         "b2",
         "b3",
         "b4",
-        "b5"
+        "b5",
+        "b6",
+        "b7"
       ]
     },
     "cta": {

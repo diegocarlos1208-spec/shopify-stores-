@@ -1,20 +1,33 @@
 {%- assign s = section.settings -%}
-{%- assign product_rating = product.metafields.reviews.rating.value -%}
-{%- assign product_rating_count = product.metafields.reviews.rating_count.value -%}
-{%- assign current_variant = product.selected_or_first_available_variant -%}
-{%- assign percent_off = 0 -%}
-{%- if current_variant.compare_at_price > current_variant.price -%}
-  {%- assign diff = current_variant.compare_at_price | minus: current_variant.price -%}
-  {%- assign percent_off = diff | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
-{%- endif -%}
+{%- assign holder = false -%}
+{%- if settings.use_holder or product == blank -%}{%- assign holder = true -%}{%- endif -%}
 
-<section class="pdp" id="pdp" data-section-id="{{ section.id }}">
+{%- unless holder -%}
+  {%- assign product_rating = product.metafields.reviews.rating.value -%}
+  {%- assign product_rating_count = product.metafields.reviews.rating_count.value -%}
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+  {%- assign percent_off = 0 -%}
+  {%- if current_variant.compare_at_price > current_variant.price -%}
+    {%- assign diff = current_variant.compare_at_price | minus: current_variant.price -%}
+    {%- assign percent_off = diff | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
+  {%- endif -%}
+{%- endunless -%}
+
+<section class="pdp" id="pdp" data-section-id="{{ section.id }}"{% if holder %} data-holder{% endif %}>
   <div class="wrap pdp__grid">
 
     <div class="gallery" data-gallery>
       <div class="gallery__main">
         {%- if s.badge != blank -%}<span class="badge">{{ s.badge }}</span>{%- endif -%}
-        {%- if product.media.size > 0 -%}
+        {%- if holder -%}
+          <div class="gallery__slide is-active">
+            {%- if settings.holder_image_url != blank -%}
+              <img src="{{ settings.holder_image_url }}" alt="{{ settings.holder_title }}" width="960" height="960" referrerpolicy="no-referrer">
+            {%- else -%}
+              <div class="ph">{{ 'product-1' | placeholder_svg_tag }}</div>
+            {%- endif -%}
+          </div>
+        {%- elsif product.media.size > 0 -%}
           {%- for media in product.media -%}
             <div class="gallery__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ media.id }}">
               {%- if media.media_type == 'image' -%}
@@ -28,7 +41,7 @@
           <div class="gallery__slide is-active"><div class="ph">{{ 'product-1' | placeholder_svg_tag }}</div></div>
         {%- endif -%}
       </div>
-      {%- if product.media.size > 1 -%}
+      {%- if holder == false and product.media.size > 1 -%}
         <div class="gallery__thumbs" role="tablist">
           {%- for media in product.media -%}
             <button type="button" class="gallery__thumb{% if forloop.first %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="Show photo {{ forloop.index }}">
@@ -40,43 +53,62 @@
     </div>
 
     <div class="pdp__info">
-      {%- if product_rating != blank -%}
+      {%- if holder == false and product_rating != blank -%}
         <div class="pdp__rating">
           {% assign rr = product_rating.rating | round %}{% render 'stars', rating: rr %}
           <span>{{ product_rating.rating | round: 1 }}{%- if product_rating_count != blank %} &middot; {{ product_rating_count }} reviews{%- endif -%}</span>
         </div>
       {%- endif -%}
 
-      <h1 class="pdp__title">{{ product.title }}</h1>
+      <h1 class="pdp__title">{% if holder %}{{ settings.holder_title }}{% else %}{{ product.title }}{% endif %}</h1>
       {%- if s.headline != blank -%}<p class="pdp__headline">{{ s.headline }}</p>{%- endif -%}
       {%- if s.subline != blank -%}<p class="pdp__sub">{{ s.subline }}</p>{%- endif -%}
 
-      <div class="price price--lg" data-price-box>
-        <span class="price__now" data-price-now>{{ current_variant.price | money }}</span>
-        <s class="price__was" data-price-was{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
-        <span class="badge badge--save" data-price-save{% if percent_off == 0 %} hidden{% endif %}>Save {{ percent_off }}%</span>
-      </div>
+      {%- if holder -%}
+        <div class="price price--lg">
+          <span class="price__now">{{ settings.holder_price }}</span>
+          {%- if settings.holder_compare != blank -%}<s class="price__was">{{ settings.holder_compare }}</s>{%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="price price--lg" data-price-box>
+          <span class="price__now" data-price-now>{{ current_variant.price | money }}</span>
+          <s class="price__was" data-price-was{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+          <span class="badge badge--save" data-price-save{% if percent_off == 0 %} hidden{% endif %}>Save {{ percent_off }}%</span>
+        </div>
+      {%- endif -%}
 
-      {%- form 'product', product, id: 'product-form', class: 'pf', novalidate: 'novalidate' -%}
-        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+      <ul class="hl">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'highlight' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ block.settings.text }}</span></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
 
-        {%- unless product.has_only_default_variant -%}
+      {%- capture form_inner -%}
+        {%- if holder -%}
           <fieldset class="opts">
-            <legend>Choose your option</legend>
-            {%- for variant in product.variants -%}
-              <label class="opt{% unless variant.available %} is-sold{% endunless %}">
-                <input type="radio" name="variant-radio" value="{{ variant.id }}"
-                  data-price="{{ variant.price }}" data-compare="{{ variant.compare_at_price | default: 0 }}"
-                  data-available="{{ variant.available }}" {% if variant.featured_media %}data-media="{{ variant.featured_media.id }}"{% endif %}
-                  {% if variant.id == current_variant.id %}checked{% endif %}>
-                <span class="opt__box">
-                  <span class="opt__t">{{ variant.title }}</span>
-                  <span class="opt__p">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
-                </span>
-              </label>
-            {%- endfor -%}
+            <legend>Color</legend>
+            <label class="opt"><input type="radio" name="variant-radio" checked><span class="opt__box"><span class="opt__t">{{ settings.holder_color }}</span><span class="opt__p">{{ settings.holder_price }}</span></span></label>
           </fieldset>
-        {%- endunless -%}
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+          {%- unless product.has_only_default_variant -%}
+            <fieldset class="opts">
+              <legend>Choose your option</legend>
+              {%- for variant in product.variants -%}
+                <label class="opt{% unless variant.available %} is-sold{% endunless %}">
+                  <input type="radio" name="variant-radio" value="{{ variant.id }}"
+                    data-price="{{ variant.price }}" data-compare="{{ variant.compare_at_price | default: 0 }}"
+                    data-available="{{ variant.available }}" {% if variant.featured_media %}data-media="{{ variant.featured_media.id }}"{% endif %}
+                    {% if variant.id == current_variant.id %}checked{% endif %}>
+                  <span class="opt__box">
+                    <span class="opt__t">{{ variant.title }}</span>
+                    <span class="opt__p">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
+                  </span>
+                </label>
+              {%- endfor -%}
+            </fieldset>
+          {%- endunless -%}
+        {%- endif -%}
 
         <div class="pf__row">
           <div class="qty" aria-label="Quantity">
@@ -84,12 +116,18 @@
             <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity" data-qty>
             <button type="button" data-qty-plus aria-label="Increase">+</button>
           </div>
-          <button type="submit" name="add" class="btn btn--lg pf__add" data-add {% unless current_variant.available %}disabled{% endunless %}>
-            <span data-add-label>{% if current_variant.available %}{{ s.button_label | default: 'Add to cart' }}{% else %}Sold out{% endif %}</span>
+          <button type="submit" name="add" class="btn btn--lg pf__add" data-add {% unless holder %}{% unless current_variant.available %}disabled{% endunless %}{% endunless %}>
+            <span data-add-label>{% if holder or current_variant.available %}{{ s.button_label | default: 'Add to cart' }}{% else %}Sold out{% endif %}</span>
           </button>
         </div>
-        <p class="pf__error" data-form-error hidden></p>
-      {%- endform -%}
+        <p class="pf__error" data-form-error {% unless holder %}hidden{% endunless %}>{% if holder %}Mock page: this holder product is not connected to Shopify yet, so checkout is switched off.{% endif %}</p>
+      {%- endcapture -%}
+
+      {%- if holder -%}
+        <form id="product-form" class="pf" novalidate>{{ form_inner }}</form>
+      {%- else -%}
+        {%- form 'product', product, id: 'product-form', class: 'pf', novalidate: 'novalidate' -%}{{ form_inner }}{%- endform -%}
+      {%- endif -%}
 
       {%- if s.delivery_note != blank -%}
         <p class="pdp__delivery">{% render 'icon', name: 'truck' %} <span>{{ s.delivery_note }}</span></p>
@@ -104,12 +142,16 @@
 
       <div class="acc">
         {%- for block in section.blocks -%}
-          <details class="acc__item" {{ block.shopify_attributes }}>
-            <summary>{{ block.settings.title }}</summary>
-            <div class="rte">
-              {%- if block.type == 'description' -%}{{ product.description }}{%- else -%}{{ block.settings.content }}{%- endif -%}
-            </div>
-          </details>
+          {%- if block.type == 'accordion' or block.type == 'description' -%}
+            <details class="acc__item" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div class="rte">
+                {%- if block.type == 'description' -%}
+                  {%- if holder -%}<p>{{ settings.holder_short }}</p>{%- else -%}{{ product.description }}{%- endif -%}
+                {%- else -%}{{ block.settings.content }}{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
         {%- endfor -%}
       </div>
     </div>
@@ -118,10 +160,15 @@
   <div class="abar" data-abar aria-hidden="true">
     <div class="wrap abar__wrap">
       <div class="abar__info">
-        {%- if product.featured_media != blank -%}{{ product.featured_media | image_url: width: 120 | image_tag: class: 'abar__img', alt: '', loading: 'lazy' }}{%- endif -%}
-        <div class="abar__txt"><strong>{{ product.title }}</strong><span data-price-now-bar>{{ current_variant.price | money }}</span></div>
+        {%- if holder -%}
+          {%- if settings.holder_image_url != blank -%}<img class="abar__img" src="{{ settings.holder_image_url }}" alt="" width="46" height="46" referrerpolicy="no-referrer">{%- endif -%}
+          <div class="abar__txt"><strong>{{ settings.holder_title }}</strong><span>{{ settings.holder_price }}</span></div>
+        {%- else -%}
+          {%- if product.featured_media != blank -%}{{ product.featured_media | image_url: width: 120 | image_tag: class: 'abar__img', alt: '', loading: 'lazy' }}{%- endif -%}
+          <div class="abar__txt"><strong>{{ product.title }}</strong><span data-price-now-bar>{{ current_variant.price | money }}</span></div>
+        {%- endif -%}
       </div>
-      <button type="submit" form="product-form" name="add" class="btn abar__btn" data-add-bar {% unless current_variant.available %}disabled{% endunless %}>{{ s.button_label | default: 'Add to cart' }}</button>
+      <button type="submit" form="product-form" name="add" class="btn abar__btn" data-add-bar {% unless holder %}{% unless current_variant.available %}disabled{% endunless %}{% endunless %}>{{ s.button_label | default: 'Add to cart' }}</button>
     </div>
   </div>
 </section>
@@ -140,6 +187,11 @@
   ],
   "blocks": [
     {
+      "type": "highlight",
+      "name": "Key point (check mark)",
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Key point" } ]
+    },
+    {
       "type": "accordion",
       "name": "Info row",
       "settings": [
@@ -153,6 +205,6 @@
       "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Details" } ]
     }
   ],
-  "max_blocks": 8
+  "max_blocks": 12
 }
 {% endschema %}

@@ -12,33 +12,64 @@
       },
       "blocks": {
         "b0": {
-          "type": "accordion",
+          "type": "highlight",
           "settings": {
-            "title": "What's included?",
-            "content": "<p>[Add what's in the box]</p>"
+            "text": "3.0 MHz probe for clear, steady listening"
           }
         },
         "b1": {
+          "type": "highlight",
+          "settings": {
+            "text": "Easy-to-read LCD display with a heart-rate (BPM) readout"
+          }
+        },
+        "b2": {
+          "type": "highlight",
+          "settings": {
+            "text": "Built-in speaker, plus a headphone jack for private listening"
+          }
+        },
+        "b3": {
+          "type": "highlight",
+          "settings": {
+            "text": "Simple controls: one button for power, one for volume"
+          }
+        },
+        "b4": {
+          "type": "accordion",
+          "settings": {
+            "title": "What's included?",
+            "content": "<ul><li>Hand-held baby heartbeat monitor with 3.0 MHz probe</li><li>User manual</li></ul><p>Please note: it runs on AA batteries and works best with ultrasound gel. Both are sold separately.</p>"
+          }
+        },
+        "b5": {
           "type": "description",
           "settings": {
             "title": "Details"
           }
         },
-        "b2": {
+        "b6": {
           "type": "accordion",
           "settings": {
-            "title": "How does it work?",
-            "content": "<p>Get comfortable, follow the simple guide that comes with your order, and take your time. A little patience goes a long way.</p>"
+            "title": "Specifications",
+            "content": "<ul><li><strong>Probe:</strong> 3.0 MHz</li><li><strong>Display:</strong> LCD with heart-rate (BPM) readout and battery indicator</li><li><strong>Sound:</strong> built-in speaker and 3.5 mm headphone jack</li><li><strong>Controls:</strong> power button and volume control</li><li><strong>Power:</strong> AA batteries (not included)</li><li><strong>Color:</strong> pink</li></ul>"
           }
         },
-        "b3": {
+        "b7": {
+          "type": "accordion",
+          "settings": {
+            "title": "How do I use it?",
+            "content": "<ol><li>Get comfortable and apply a generous amount of ultrasound gel to your lower belly.</li><li>Long-press the power button to turn it on. A small sound at startup is normal.</li><li>Place the probe low on your belly, then move it slowly and tilt it gently until you hear a steady rhythm.</li><li>Adjust the volume, or plug in headphones to listen privately.</li></ol><p>Tips: use brand-new AA batteries, and keep the monitor away from magnetic interference.</p>"
+          }
+        },
+        "b8": {
           "type": "accordion",
           "settings": {
             "title": "Our bonding promise",
             "content": "<p>Made for personal bonding and reassurance only. It is not a medical device and does not replace prenatal care, medical advice, diagnosis or treatment. Always speak with your healthcare provider about any concern.</p>"
           }
         },
-        "b4": {
+        "b9": {
           "type": "accordion",
           "settings": {
             "title": "Shipping & returns",
@@ -51,7 +82,12 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9"
       ]
     },
     "trust": {
@@ -114,8 +150,48 @@
         "background": "white",
         "eyebrow": "Feel closer, instantly",
         "heading": "A sound you'll remember long after.",
-        "text": "<p>Sit back, breathe slowly, and let the world go quiet. Whether it's your first baby or your third, these small moments become the memories you keep.</p><p>And because it's easy to share, your partner can be right there with you.</p>"
+        "text": "<p>Sit back, breathe slowly, and let the world go quiet. Whether it's your first baby or your third, these small moments become the memories you keep.</p><p>And because there's a built-in speaker, your partner can be right there with you.</p>"
       }
+    },
+    "specs": {
+      "type": "cards",
+      "settings": {
+        "style": "icon",
+        "background": "white",
+        "eyebrow": "At a glance",
+        "heading": "Simple, clear and easy to hold"
+      },
+      "blocks": {
+        "b0": {
+          "type": "card",
+          "settings": {
+            "icon": "heart",
+            "title": "3.0 MHz probe",
+            "text": "Made for clear, steady listening."
+          }
+        },
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "check",
+            "title": "LCD heart-rate display",
+            "text": "A bright screen with a BPM readout and battery indicator."
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "users",
+            "title": "Speaker + headphone jack",
+            "text": "Share it with the room, or keep it between you and baby."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
     },
     "gift": {
       "type": "story",
@@ -127,50 +203,6 @@
         "text": "<p>Baby showers, birthdays, or just because. A thoughtful gift for any mom-to-be who wants to feel more connected to her little one.</p>",
         "button_label": "Give the gift"
       }
-    },
-    "compare": {
-      "type": "compare",
-      "settings": {
-        "eyebrow": "Why moms choose us",
-        "heading": "The difference you can feel",
-        "others_label": "Typical alternatives"
-      },
-      "blocks": {
-        "b0": {
-          "type": "row",
-          "settings": {
-            "label": "Simple, step-by-step guide",
-            "others_yes": false
-          }
-        },
-        "b1": {
-          "type": "row",
-          "settings": {
-            "label": "Friendly human support",
-            "others_yes": false
-          }
-        },
-        "b2": {
-          "type": "row",
-          "settings": {
-            "label": "Easy 30-day returns",
-            "others_yes": false
-          }
-        },
-        "b3": {
-          "type": "row",
-          "settings": {
-            "label": "Free shipping within the US",
-            "others_yes": false
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ]
     },
     "steps": {
       "type": "cards",
@@ -185,21 +217,21 @@
           "type": "card",
           "settings": {
             "title": "Get comfortable",
-            "text": "Find a calm, cozy spot, settle in, and take a slow breath."
+            "text": "Find a calm, cozy spot, settle in, and apply a generous amount of ultrasound gel to your lower belly."
           }
         },
         "b1": {
           "type": "card",
           "settings": {
-            "title": "Take your time",
-            "text": "Follow the simple guide that comes with your order. A little patience goes a long way."
+            "title": "Find the rhythm",
+            "text": "Long-press the power button, place the probe low on your belly, and move it slowly until you hear a steady beat."
           }
         },
         "b2": {
           "type": "card",
           "settings": {
             "title": "Listen and share",
-            "text": "Soak in the moment, then let the people you love share it with you."
+            "text": "Turn the volume up for the room, or plug in headphones for a moment that's just yours."
           }
         }
       },
@@ -230,7 +262,7 @@
           "type": "qa",
           "settings": {
             "question": "What is it, exactly?",
-            "answer": "<p>It's a simple handheld device designed to help you share quiet moments of connection with your baby, right from home. The product page walks you through everything.</p>"
+            "answer": "<p>It's a hand-held baby heartbeat monitor with a 3.0 MHz probe, a clear LCD heart-rate display and a built-in speaker. It's made for quiet, personal moments of connection from home.</p>"
           }
         },
         "b1": {
@@ -243,25 +275,39 @@
         "b2": {
           "type": "qa",
           "settings": {
-            "question": "When can I start using it?",
-            "answer": "<p>Every pregnancy is different, and what you can hear depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
+            "question": "What's in the box?",
+            "answer": "<p>A hand-held monitor with a 3.0 MHz probe and a user manual. It runs on AA batteries and works best with ultrasound gel, which are not included.</p>"
           }
         },
         "b3": {
           "type": "qa",
           "settings": {
-            "question": "What if I can't find anything the first time?",
-            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, stay relaxed and patient, and check in with your provider if you're ever worried.</p>"
+            "question": "When can I start using it?",
+            "answer": "<p>Many moms start to hear a heartbeat from around 12 weeks, but every pregnancy is different. It depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
           }
         },
         "b4": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I can't find anything the first time?",
+            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, move the probe slowly, stay relaxed, and check in with your provider if you're ever worried.</p>"
+          }
+        },
+        "b5": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I listen privately or share the moment?",
+            "answer": "<p>Both. There's a built-in speaker for sharing with your partner and family, and a 3.5 mm headphone jack for listening on your own.</p>"
+          }
+        },
+        "b6": {
           "type": "qa",
           "settings": {
             "question": "How fast will my order arrive?",
             "answer": "<p>Orders ship within 1–2 business days. You'll get a tracking email as soon as your order is on its way.</p>"
           }
         },
-        "b5": {
+        "b7": {
           "type": "qa",
           "settings": {
             "question": "What if it isn't right for me?",
@@ -275,7 +321,9 @@
         "b2",
         "b3",
         "b4",
-        "b5"
+        "b5",
+        "b6",
+        "b7"
       ]
     },
     "notice": {
@@ -301,8 +349,8 @@
     "trust",
     "wait",
     "closer",
+    "specs",
     "gift",
-    "compare",
     "steps",
     "reviews",
     "faq",
