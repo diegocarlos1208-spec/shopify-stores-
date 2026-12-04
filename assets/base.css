@@ -496,3 +496,4 @@ input,textarea,select{font-size:16px}
   .hero__card h1{font-size:1.75rem}
   .problem__card,.cards--photo .card--photo{flex-basis:88%}
 }
+@media (max-width:700px){.card.card--photo{padding:0}}
