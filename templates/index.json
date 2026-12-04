@@ -9,64 +9,46 @@
         "note": "Free US shipping · Easy 30-day returns"
       }
     },
-    "featured": {
-      "type": "featured-product",
+    "problem": {
+      "type": "problem",
       "settings": {
-        "eyebrow": "Start here",
-        "text": "<p>A gentle, simple way to feel closer to your little one, whenever the moment feels right.</p>",
-        "button_label": "See details"
-      }
-    },
-    "pain": {
-      "type": "cards",
-      "settings": {
-        "style": "icon",
-        "background": "pink",
         "eyebrow": "Sound familiar?",
-        "heading": "Nobody tells you how long the wait feels.",
-        "intro": "The days between appointments can stretch on forever. You're not alone in feeling it.",
-        "closing": "You're not overreacting. You're already a wonderful mom.",
-        "button_label": "Feel closer today"
+        "heading": "Feeling This Way Isn't Your Fault",
+        "intro": "Most of pregnancy happens in the quiet between appointments, and nobody warns you how long that can feel. If any of this sounds like you, you're not alone.",
+        "callout_icon": "sound",
+        "callout_text": "Our baby heartbeat monitor lets you feel close to your little one,",
+        "callout_highlight": "any time you need it, with the people you love right beside you."
       },
       "blocks": {
         "b0": {
-          "type": "card",
+          "type": "problem",
           "settings": {
             "icon": "moon",
             "title": "The 2 a.m. what-ifs",
-            "text": "Everyone's asleep, but your mind is wide awake, wishing you could just be close to your baby for a moment."
+            "text": "Everyone's asleep, but your mind won't switch off. You'd give anything for one quiet moment with your baby, and instead you're scrolling through worries at midnight."
           }
         },
         "b1": {
-          "type": "card",
+          "type": "problem",
           "settings": {
             "icon": "heart",
             "title": "Weeks that feel endless",
-            "text": "Four, six, eight weeks between visits is a long time when every single day feels like it matters."
+            "text": "Four, six, eight weeks between visits is a long time when every single day feels like it matters. The waiting is the hardest part."
           }
         },
         "b2": {
-          "type": "card",
-          "settings": {
-            "icon": "chat",
-            "title": "A search bar full of worries",
-            "text": "Every twinge sends you scrolling at midnight, and the more you read, the heavier it feels."
-          }
-        },
-        "b3": {
-          "type": "card",
+          "type": "problem",
           "settings": {
             "icon": "users",
             "title": "Wanting them to share it",
-            "text": "Your partner, your mom, your other kids. They're waiting to feel part of this too."
+            "text": "Your partner, your mom, your other kids. They want to feel part of this too, but there's never a way to include them between appointments."
           }
         }
       },
       "block_order": [
         "b0",
         "b1",
-        "b2",
-        "b3"
+        "b2"
       ]
     },
     "story": {
@@ -321,8 +303,7 @@
   },
   "order": [
     "hero",
-    "featured",
-    "pain",
+    "problem",
     "story",
     "steps",
     "audience",

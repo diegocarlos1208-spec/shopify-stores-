@@ -1,0 +1,57 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--tint problem">
+  <div class="wrap">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2 class="problem__h center">{{ s.heading }}</h2>
+    {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
+
+    <div class="problem__cards">
+      {%- for block in section.blocks -%}
+        <div class="problem__card" {{ block.shopify_attributes }}>
+          <span class="problem__ic">{% render 'icon', name: block.settings.icon %}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if s.callout_text != blank or s.callout_highlight != blank -%}
+      <div class="problem__callout">
+        <span class="problem__ic problem__ic--bare">{% render 'icon', name: s.callout_icon %}</span>
+        <p>{{ s.callout_text }}{% if s.callout_highlight != blank %} <strong>{{ s.callout_highlight }}</strong>{% endif %}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problems + solution",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Sound familiar?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "This Isn't Your Fault" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "select", "id": "callout_icon", "label": "Callout icon", "default": "sound", "options": [
+      { "value": "sound", "label": "Sound" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Check" }
+    ] },
+    { "type": "textarea", "id": "callout_text", "label": "Callout text" },
+    { "type": "text", "id": "callout_highlight", "label": "Highlighted end of the callout (burgundy)" }
+  ],
+  "blocks": [
+    {
+      "type": "problem",
+      "name": "Problem card",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "moon", "options": [
+          { "value": "moon", "label": "Moon" }, { "value": "heart", "label": "Heart" }, { "value": "chat", "label": "Chat" },
+          { "value": "users", "label": "People" }, { "value": "hand", "label": "Hand" }, { "value": "sound", "label": "Sound" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Problems + solution" }]
+}
+{% endschema %}

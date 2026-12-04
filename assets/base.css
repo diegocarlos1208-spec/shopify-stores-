@@ -359,3 +359,19 @@ body{overflow-x:clip}
 .hl li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--ink)}
 .hl .icon{flex:0 0 20px;width:20px;height:20px;color:var(--burgundy);margin-top:3px}
 .pf__error:not([hidden]){padding:10px 14px;border-radius:var(--radius-sm);background:var(--pink-soft);color:var(--burgundy-deep)}
+
+/* Problems + solution (reference-style "Sound familiar?" block) */
+.problem__h{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px}
+.problem .lead{margin-bottom:0}
+.problem__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:52px auto 0;max-width:1060px}
+.problem__card{background:rgba(255,255,255,.55);border:1px solid rgba(123,18,55,.12);border-radius:24px;padding:40px 36px}
+.problem__ic{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:18px;background:rgba(123,18,55,.1);color:var(--burgundy)}
+.problem__ic .icon{width:30px;height:30px}
+.problem__ic--bare{background:none;width:auto;height:auto}
+.problem__ic--bare .icon{width:42px;height:42px}
+.problem__card h3{font-size:1.5rem;line-height:1.25;margin:26px 0 14px}
+.problem__card p{color:var(--ink-soft);font-size:1.05rem;line-height:1.7}
+.problem__callout{max-width:940px;margin:40px auto 0;padding:36px 40px;text-align:center;background:rgba(123,18,55,.08);border:1px solid rgba(123,18,55,.14);border-radius:24px}
+.problem__callout p{margin-top:10px;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.5;color:var(--black)}
+.problem__callout strong{color:var(--burgundy);font-weight:600}
+@media (max-width:980px){.problem__cards{grid-template-columns:1fr;max-width:560px}.problem__card{padding:32px 28px}.problem__callout{padding:28px 24px}}
