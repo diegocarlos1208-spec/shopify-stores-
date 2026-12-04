@@ -15,10 +15,11 @@
     var btn = document.querySelector('[data-nav-toggle]');
     var nav = document.getElementById('site-nav');
     if (!btn || !nav) return;
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    function setOpen(open) { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.hdr')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
   /* ---------- Cart drawer ---------- */
@@ -108,9 +109,31 @@
     var form = document.getElementById('product-form');
 
     // gallery
+    var mq = window.matchMedia('(max-width: 900px)');
+    var strip = root.querySelector('.gallery__main');
     function showMedia(id) {
       root.querySelectorAll('[data-slide]').forEach(function (s) { s.classList.toggle('is-active', s.getAttribute('data-slide') === String(id)); });
       root.querySelectorAll('[data-thumb]').forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('data-thumb') === String(id)); });
+      // on phones the photos are a swipe strip, so scroll to the chosen one
+      var target = root.querySelector('[data-slide="' + id + '"]');
+      if (mq.matches && strip && target) strip.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+    }
+    // keep the thumbnail highlight in step with swiping
+    if (strip) {
+      var ticking = false;
+      strip.addEventListener('scroll', function () {
+        if (!mq.matches || ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var i = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+          var slides = strip.querySelectorAll('[data-slide]');
+          if (slides[i]) {
+            var id = slides[i].getAttribute('data-slide');
+            root.querySelectorAll('[data-thumb]').forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('data-thumb') === id); });
+          }
+          ticking = false;
+        });
+      }, { passive: true });
     }
     root.querySelectorAll('[data-thumb]').forEach(function (t) {
       t.addEventListener('click', function () { showMedia(t.getAttribute('data-thumb')); });
