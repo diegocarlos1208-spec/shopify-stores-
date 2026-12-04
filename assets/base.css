@@ -350,3 +350,5 @@ html.cd-lock{overflow:hidden}
 .pdp__grid>*,.story>*,.feat>*,.ftr__grid>*,.cards>*,.rv>*{min-width:0}
 @media (max-width:900px){.pdp__grid{grid-template-columns:minmax(0,1fr)}}
 body{overflow-x:clip}
+.pf__add{white-space:nowrap}
+@media (max-width:420px){.pf__add{padding-left:14px;padding-right:14px;letter-spacing:.02em;font-size:.9rem}}
