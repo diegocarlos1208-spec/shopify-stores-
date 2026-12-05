@@ -18,6 +18,8 @@
               assign href = routes.root_url
             when 'product'
               assign href = product_url
+            when 'howto'
+              assign href = routes.root_url | append: 'pages/how-to-use'
             when 'reviews'
               assign href = routes.root_url | append: 'pages/reviews'
             when 'faqs'
@@ -64,6 +66,7 @@
         { "type": "select", "id": "target", "label": "Goes to", "default": "home", "options": [
           { "value": "home", "label": "Home page" },
           { "value": "product", "label": "Product page" },
+          { "value": "howto", "label": "How to use page (/pages/how-to-use)" },
           { "value": "reviews", "label": "Reviews page (/pages/reviews)" },
           { "value": "faqs", "label": "FAQs page (/pages/faqs)" },
           { "value": "contact", "label": "Contact page (/pages/contact)" },

@@ -497,3 +497,45 @@ input,textarea,select{font-size:16px}
   .problem__card,.cards--photo .card--photo{flex-basis:88%}
 }
 @media (max-width:700px){.card.card--photo{padding:0}}
+
+/* How to use page */
+.how-hero{padding:64px 0 56px}
+.how-hero__title{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;color:var(--burgundy-deep);text-wrap:balance;margin-bottom:14px}
+.need{margin-top:26px}
+.need__title{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);margin-bottom:12px}
+.need__list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.need__list li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:.9rem;font-weight:500;color:var(--ink)}
+.how-steps{padding-top:56px}
+.hstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:34px 0;scroll-margin-top:90px}
+.hstep+.hstep{border-top:1px solid var(--line)}
+.hstep:nth-child(even) .hstep__media{order:2}
+.hstep__media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--pink-soft)}
+.hstep__img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.hstep__body{min-width:0}
+.hstep__num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--burgundy);color:#fff;font-family:var(--serif);font-weight:700;font-size:1.5rem;margin-bottom:16px}
+.hstep__body h2{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;color:var(--burgundy-deep);margin-bottom:12px;text-wrap:balance}
+.hstep__tips{margin-top:20px;padding:18px 20px;border-radius:var(--radius-sm);background:var(--pink-soft)}
+.hstep__tipsh{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy-deep);margin-bottom:8px}
+.hstep__tips .rte ul{margin:0 0 0 1.1em}
+.hstep__tips .rte li{margin-bottom:6px;font-size:.95rem}
+.hstep__tips .rte li::marker{color:var(--burgundy)}
+.hstep__tips .rte li:last-child{margin-bottom:0}
+@media (max-width:860px){
+  .hstep{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 0}
+  .hstep:nth-child(even) .hstep__media{order:0}
+  .hstep__media{margin:0 -4px}
+  .how-hero{padding:44px 0 40px}
+  .need__list li{font-size:.85rem;padding:8px 14px}
+}
+
+/* link to the how-to-use page, shown on the product page */
+.howto{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fff;transition:border-color .15s ease,transform .15s ease}
+.howto:hover{border-color:var(--burgundy)}
+.howto__steps{display:flex;flex:0 0 auto}
+.howto__steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink-soft);color:var(--burgundy-deep);border:2px solid #fff;font-style:normal;font-weight:700;font-size:.8rem;margin-left:-8px}
+.howto__steps i:first-child{margin-left:0;background:var(--burgundy);color:#fff}
+.howto__txt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.35}
+.howto__txt strong{font-size:.95rem;color:var(--ink)}
+.howto__txt span{font-size:.82rem;color:var(--ink-soft)}
+.howto .icon{flex:0 0 20px;width:20px;height:20px;color:var(--burgundy)}
+@media (max-width:700px){.howto{min-height:64px;padding:12px 14px}}

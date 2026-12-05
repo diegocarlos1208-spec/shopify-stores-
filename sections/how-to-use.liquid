@@ -1,0 +1,79 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--tint how-hero">
+  <div class="wrap wrap--narrow center">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="how-hero__title">{{ s.heading }}</h1>
+    {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
+    {%- if s.need_1 != blank -%}
+      <div class="need">
+        {%- if s.need_title != blank -%}<p class="need__title">{{ s.need_title }}</p>{%- endif -%}
+        <ul class="need__list">
+          <li>{{ s.need_1 }}</li>
+          {%- if s.need_2 != blank -%}<li>{{ s.need_2 }}</li>{%- endif -%}
+          {%- if s.need_3 != blank -%}<li>{{ s.need_3 }}</li>{%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="sec how-steps">
+  <div class="wrap">
+    {%- for block in section.blocks -%}
+      {%- assign n = forloop.index -%}
+      {%- assign fallback = 'how-step-' | append: n | append: '.webp' -%}
+      <article class="hstep" id="step-{{ n }}" {{ block.shopify_attributes }}>
+        <div class="hstep__media">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'hstep__img', alt: block.settings.title, loading: 'lazy', sizes: '(min-width: 900px) 560px, 92vw' }}
+          {%- else -%}
+            <img class="hstep__img" src="{{ fallback | asset_url }}" alt="{{ block.settings.alt | default: block.settings.title | escape }}" width="1254" height="1254" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="hstep__body">
+          <span class="hstep__num" aria-hidden="true">{{ n }}</span>
+          <p class="eyebrow">Step {{ n }} of {{ section.blocks.size }}</p>
+          <h2>{{ block.settings.title }}</h2>
+          <div class="rte">{{ block.settings.text }}</div>
+          {%- if block.settings.tips != blank -%}
+            <div class="hstep__tips">
+              <p class="hstep__tipsh">{{ block.settings.tips_title | default: 'Good to know' }}</p>
+              <div class="rte">{{ block.settings.tips }}</div>
+            </div>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How to use",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three simple steps to start listening" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "need_title", "label": "Line under the checklist", "default": "What you'll need" },
+    { "type": "text", "id": "need_1", "label": "Item 1 (included)" },
+    { "type": "text", "id": "need_2", "label": "Item 2" },
+    { "type": "text", "id": "need_3", "label": "Item 3" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Step image", "info": "Leave empty to use the built-in step photo." },
+        { "type": "text", "id": "alt", "label": "Image description (for screen readers)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>What to do.</p>" },
+        { "type": "text", "id": "tips_title", "label": "Tips heading", "default": "Good to know" },
+        { "type": "richtext", "id": "tips", "label": "Tips" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "How to use" }]
+}
+{% endschema %}

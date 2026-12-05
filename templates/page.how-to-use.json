@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "how": {
+      "type": "how-to-use",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three simple steps to start listening",
+        "intro": "It only takes a quiet moment and a little gel. Here's exactly how to use your monitor, step by step.",
+        "need_title": "What you'll need",
+        "need_1": "Your monitor (included)",
+        "need_2": "AA batteries (not included)",
+        "need_3": "Ultrasound gel (not included)"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 1: press the power button and wait for the screen to light up",
+            "title": "Press the power button",
+            "text": "<p>Switch on your monitor and wait for the screen to light up. Find a comfortable, quiet spot where you can relax for a few minutes.</p>",
+            "tips_title": "Before you start",
+            "tips": "<ul><li>Put fresh AA batteries in first (not included).</li><li>Sit or lie back with your belly uncovered and relaxed.</li></ul>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
+            "title": "Apply the gel",
+            "text": "<p>Spread a small amount of ultrasound gel on your lower abdomen. The gel helps the probe glide smoothly and pick up sound clearly.</p>",
+            "tips_title": "Good to know",
+            "tips": "<ul><li>Ultrasound gel is not included. Any standard ultrasound gel will do.</li><li>A little goes a long way. You just need a thin, even layer.</li></ul>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
+            "title": "Find the heartbeat",
+            "text": "<p>Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen. Take your time and enjoy the moment.</p>",
+            "tips_title": "Tips for the first time",
+            "tips": "<ul><li>Move slowly and keep the probe in light contact with your skin.</li><li>Many moms start to hear a heartbeat from around 12 weeks, but every pregnancy is different.</li><li>Can't find it the first time? That's very common and doesn't mean anything is wrong. Try again later, and call your provider if you're ever worried.</li></ul>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "notice": {
+      "type": "notice",
+      "settings": {
+        "heading": "Important medical notice",
+        "text": "<p>This product is <strong>not a medical device</strong> and is not intended to replace professional prenatal care, medical examinations or ultrasound scans. Please don't use the readings to judge your baby's health, and always contact your healthcare provider about any concern.</p>"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "style": "burgundy",
+        "heading": "Ready for your own moment?",
+        "button_label": "Feel closer today",
+        "note": "Free US shipping · Easy 30-day returns"
+      }
+    }
+  },
+  "order": ["how", "notice", "cta"]
+}

@@ -7,11 +7,12 @@
       "blocks": {
         "home": { "type": "link", "settings": { "label": "Home", "target": "home" } },
         "shop": { "type": "link", "settings": { "label": "Shop", "target": "product" } },
+        "howto": { "type": "link", "settings": { "label": "How it works", "target": "howto" } },
         "reviews": { "type": "link", "settings": { "label": "Reviews", "target": "reviews" } },
         "faqs": { "type": "link", "settings": { "label": "FAQs", "target": "faqs" } },
         "contact": { "type": "link", "settings": { "label": "Contact", "target": "contact" } }
       },
-      "block_order": ["home", "shop", "reviews", "faqs", "contact"],
+      "block_order": ["home", "shop", "howto", "reviews", "faqs", "contact"],
       "settings": { "announcement": "Free US shipping · Easy 30-day returns" }
     }
   },
