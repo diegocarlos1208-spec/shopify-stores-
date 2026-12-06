@@ -8,8 +8,8 @@
         "intro": "It only takes a quiet moment and a little gel. Here's exactly how to use your monitor, step by step.",
         "need_title": "What you'll need",
         "need_1": "Your monitor (included)",
-        "need_2": "AA batteries (not included)",
-        "need_3": "Ultrasound gel (not included)"
+        "need_2": "4 batteries (free gift)",
+        "need_3": "Sound enhancing gel (free gift)"
       },
       "blocks": {
         "s1": {
@@ -19,7 +19,7 @@
             "title": "Press the power button",
             "text": "<p>Switch on your monitor and wait for the screen to light up. Find a comfortable, quiet spot where you can relax for a few minutes.</p>",
             "tips_title": "Before you start",
-            "tips": "<ul><li>Put fresh AA batteries in first (not included).</li><li>Sit or lie back with your belly uncovered and relaxed.</li></ul>"
+            "tips": "<ul><li>Put the batteries from your free gift pack in first.</li><li>Sit or lie back with your belly uncovered and relaxed.</li></ul>"
           }
         },
         "s2": {
@@ -29,7 +29,7 @@
             "title": "Apply the gel",
             "text": "<p>Spread a small amount of ultrasound gel on your lower abdomen. The gel helps the probe glide smoothly and pick up sound clearly.</p>",
             "tips_title": "Good to know",
-            "tips": "<ul><li>Ultrasound gel is not included. Any standard ultrasound gel will do.</li><li>A little goes a long way. You just need a thin, even layer.</li></ul>"
+            "tips": "<ul><li>Your free sound enhancing gel is in the box. Use it for every session.</li><li>A little goes a long way. You just need a thin, even layer.</li></ul>"
           }
         },
         "s3": {

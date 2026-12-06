@@ -39,7 +39,7 @@
           "type": "accordion",
           "settings": {
             "title": "What's included?",
-            "content": "<ul><li>Hand-held baby heartbeat monitor with 3.0 MHz probe</li><li>User manual</li></ul><p>Please note: it runs on AA batteries and works best with ultrasound gel. Both are sold separately.</p>"
+            "content": "<ul><li>Hand-held baby heartbeat monitor with 3.0 MHz probe</li><li>User manual</li></ul><p><strong>Plus 4 free gifts when you order:</strong></p><ul><li>Sound enhancing gel</li><li>4 batteries</li><li>The Complete Doppler Guide</li><li>Overcoming Pregnancy Anxiety, a guided workbook</li></ul>"
           }
         },
         "b5": {
@@ -52,7 +52,7 @@
           "type": "accordion",
           "settings": {
             "title": "Specifications",
-            "content": "<ul><li><strong>Probe:</strong> 3.0 MHz</li><li><strong>Display:</strong> LCD with heart-rate (BPM) readout and battery indicator</li><li><strong>Sound:</strong> built-in speaker and 3.5 mm headphone jack</li><li><strong>Controls:</strong> power button and volume control</li><li><strong>Power:</strong> AA batteries (not included)</li><li><strong>Color:</strong> pink</li></ul>"
+            "content": "<ul><li><strong>Probe:</strong> 3.0 MHz</li><li><strong>Display:</strong> LCD with heart-rate (BPM) readout and battery indicator</li><li><strong>Sound:</strong> built-in speaker and 3.5 mm headphone jack</li><li><strong>Controls:</strong> power button and volume control</li><li><strong>Power:</strong> AA batteries (4 included as a free gift)</li><li><strong>Colors:</strong> pink or blue</li></ul>"
           }
         },
         "b7": {
@@ -276,7 +276,7 @@
           "type": "qa",
           "settings": {
             "question": "What's in the box?",
-            "answer": "<p>A hand-held monitor with a 3.0 MHz probe and a user manual. It runs on AA batteries and works best with ultrasound gel, which are not included.</p>"
+            "answer": "<p>A hand-held monitor with a 3.0 MHz probe and a user manual, plus four free gifts when you order: sound enhancing gel, 4 batteries, The Complete Doppler Guide and the Overcoming Pregnancy Anxiety workbook.</p>"
           }
         },
         "b3": {
