@@ -165,6 +165,7 @@
         var compare = parseInt(r.getAttribute('data-compare'), 10) || 0;
         var ok = r.getAttribute('data-available') === 'true';
         idEl.value = r.value;
+        var nowOpt = form.querySelector('[data-opt-now]'); var optT = r.parentNode.querySelector('.opt__t'); if (nowOpt && optT) nowOpt.textContent = optT.textContent;
         nowEls.forEach(function (el) { if (el) el.textContent = money(price); });
         if (wasEl) { wasEl.hidden = !(compare > price); wasEl.textContent = compare > price ? money(compare) : ''; }
         if (saveEl) {

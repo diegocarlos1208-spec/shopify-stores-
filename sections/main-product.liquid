@@ -86,14 +86,14 @@
       {%- capture form_inner -%}
         {%- if holder -%}
           <fieldset class="opts">
-            <legend>Color</legend>
-            <label class="opt"><input type="radio" name="variant-radio" checked><span class="opt__box"><span class="opt__t">{{ settings.holder_color }}</span><span class="opt__p">{{ settings.holder_price }}</span></span></label>
+            <legend>Color: <span class="opts__now">{{ settings.holder_color }}</span></legend>
+            <label class="opt"><input type="radio" name="variant-radio" checked><span class="opt__box"><span class="opt__dot" style="background:{% render 'swatch-color', name: settings.holder_color %}"></span><span class="opt__t">{{ settings.holder_color }}</span></span></label>
           </fieldset>
         {%- else -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
           {%- unless product.has_only_default_variant -%}
             <fieldset class="opts">
-              <legend>Choose your option</legend>
+              <legend>Color: <span class="opts__now" data-opt-now>{{ current_variant.title }}</span></legend>
               {%- for variant in product.variants -%}
                 <label class="opt{% unless variant.available %} is-sold{% endunless %}">
                   <input type="radio" name="variant-radio" value="{{ variant.id }}"
@@ -101,8 +101,8 @@
                     data-available="{{ variant.available }}" {% if variant.featured_media %}data-media="{{ variant.featured_media.id }}"{% endif %}
                     {% if variant.id == current_variant.id %}checked{% endif %}>
                   <span class="opt__box">
+                    <span class="opt__dot" style="background:{% render 'swatch-color', name: variant.title %}"></span>
                     <span class="opt__t">{{ variant.title }}</span>
-                    <span class="opt__p">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
                   </span>
                 </label>
               {%- endfor -%}

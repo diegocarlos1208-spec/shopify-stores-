@@ -1,0 +1,13 @@
+{%- comment -%} Prints a CSS color for a color name, for the little circle next to each color option. Usage: {% render 'swatch-color', name: variant.title %} {%- endcomment -%}
+{%- assign key = name | downcase | strip -%}
+{%- case key -%}
+  {%- when 'pink' -%}#ef6fa0
+  {%- when 'blue' -%}#3f8fe0
+  {%- when 'white' -%}#ffffff
+  {%- when 'black' -%}#171216
+  {%- when 'purple' -%}#8a63d2
+  {%- when 'green' -%}#4fae7b
+  {%- when 'yellow' -%}#f4c542
+  {%- when 'red' -%}#d93a4a
+  {%- else -%}#d9c5cd
+{%- endcase -%}
