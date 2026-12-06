@@ -1,5 +1,6 @@
 <section class="trust">
-  <div class="wrap trust__grid">
+  {%- assign n = section.blocks.size | at_most: 4 -%}
+  <div class="wrap trust__grid" style="--n:{{ n }};--nm:{% if n == 3 %}3{% else %}2{% endif %}">
     {%- for block in section.blocks -%}
       <div class="trust__item" {{ block.shopify_attributes }}>
         <span class="trust__ic">{% render 'icon', name: block.settings.icon %}</span>

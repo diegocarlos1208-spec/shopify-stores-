@@ -1,0 +1,52 @@
+{%- assign s = section.settings -%}
+<section class="hsteps" id="how-it-works">
+  <div class="wrap">
+    <div class="hsteps__head">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
+    </div>
+    <div class="hsteps__grid">
+      {%- for block in section.blocks -%}
+        {%- assign n = forloop.index -%}
+        <article class="hsteps__step" {{ block.shopify_attributes }}>
+          <div class="hsteps__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 700 | image_tag: class: 'hsteps__img', alt: block.settings.alt | default: block.settings.title, loading: 'lazy', sizes: '(min-width: 900px) 330px, 78vw' }}
+            {%- else -%}
+              {%- assign fallback = 'how-step-' | append: n | append: '.webp' -%}
+              <img class="hsteps__img" src="{{ fallback | asset_url }}" alt="{{ block.settings.alt | default: block.settings.title | escape }}" width="1254" height="1254" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="hsteps__t"><span class="hsteps__n" aria-hidden="true">{{ n }}</span><h3>{{ block.settings.title }}</h3></div>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works (3 steps)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three simple steps" },
+    { "type": "textarea", "id": "intro", "label": "Intro" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Step image", "info": "Leave empty to use the built-in step photo." },
+        { "type": "text", "id": "alt", "label": "Image description (for screen readers)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "textarea", "id": "text", "label": "Short description" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "How it works (3 steps)" }]
+}
+{% endschema %}

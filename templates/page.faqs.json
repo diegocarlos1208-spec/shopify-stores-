@@ -63,7 +63,7 @@
           "type": "qa",
           "settings": {
             "question": "What if it isn't right for me?",
-            "answer": "<p>You have 30 days to start a return. Just contact us and we'll walk you through it.</p>"
+            "answer": "<p>You have 30 days to request a refund. Just contact us and we'll take care of it.</p>"
           }
         }
       },

@@ -10,7 +10,7 @@
         "reviews": { "type": "link", "settings": { "label": "Reviews", "target": "reviews" } }
       },
       "block_order": ["home", "shop", "reviews"],
-      "settings": { "announcement": "Free US shipping · Easy 30-day returns" }
+      "settings": { "announcement": "Free worldwide shipping · Easy 30-day refunds" }
     }
   },
   "order": ["header"]

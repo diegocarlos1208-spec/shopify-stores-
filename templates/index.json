@@ -6,7 +6,7 @@
         "heading": "Every heartbeat is a moment worth hearing.",
         "text": "For the long days between appointments, when all you want is to feel close to them.",
         "button_label": "Feel closer today",
-        "note": "Free US shipping · Easy 30-day returns"
+        "note": "Free worldwide shipping · Easy 30-day refunds"
       }
     },
     "problem": {
@@ -181,7 +181,7 @@
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Free US shipping",
+            "title": "Free worldwide shipping",
             "text": "On every order"
           }
         },
@@ -193,19 +193,11 @@
             "text": "Encrypted checkout"
           }
         },
-        "b2": {
-          "type": "item",
-          "settings": {
-            "icon": "chat",
-            "title": "Real human support",
-            "text": "We reply within 1–2 business days"
-          }
-        },
         "b3": {
           "type": "item",
           "settings": {
             "icon": "return",
-            "title": "Easy 30-day returns",
+            "title": "Easy 30-day refunds",
             "text": "No stress, no fuss"
           }
         }
@@ -213,7 +205,6 @@
       "block_order": [
         "b0",
         "b1",
-        "b2",
         "b3"
       ]
     },
@@ -280,7 +271,7 @@
           "type": "qa",
           "settings": {
             "question": "What if it isn't right for me?",
-            "answer": "<p>You have 30 days to start a return. Just contact us and we'll walk you through it.</p>"
+            "answer": "<p>You have 30 days to request a refund. Just contact us and we'll take care of it.</p>"
           }
         }
       },
@@ -302,7 +293,7 @@
         "heading": "Give yourself a moment that stays with you.",
         "text": "Because some sounds are worth waiting for.",
         "button_label": "Feel closer today",
-        "note": "Free US shipping · Easy 30-day returns"
+        "note": "Free worldwide shipping · Easy 30-day refunds"
       }
     }
   },

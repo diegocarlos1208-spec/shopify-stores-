@@ -8,7 +8,7 @@
         "button_label": "Add to cart",
         "delivery_note": "",
         "show_bonus": false,
-        "trust_line": "Secure checkout · Easy 30-day returns · Real human support",
+        "trust_line": "Free worldwide shipping · Secure payments · Easy 30-day refunds",
         "show_payments": true
       },
       "blocks": {
@@ -73,8 +73,8 @@
         "b9": {
           "type": "accordion",
           "settings": {
-            "title": "Shipping & returns",
-            "content": "<p>Orders ship within 1–2 business days, and you'll get a tracking email as soon as yours is on its way. Not right for you? You have 30 days to start a return.</p>"
+            "title": "Shipping & refunds",
+            "content": "<p>Orders ship within 1–2 business days, and you'll get a tracking email as soon as yours is on its way. Not right for you? You have 30 days to request a refund.</p>"
           }
         }
       },
@@ -98,7 +98,7 @@
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Free US shipping",
+            "title": "Free worldwide shipping",
             "text": "On every order"
           }
         },
@@ -110,19 +110,11 @@
             "text": "Encrypted checkout"
           }
         },
-        "b2": {
-          "type": "item",
-          "settings": {
-            "icon": "chat",
-            "title": "Real human support",
-            "text": "We reply within 1–2 business days"
-          }
-        },
         "b3": {
           "type": "item",
           "settings": {
             "icon": "return",
-            "title": "Easy 30-day returns",
+            "title": "Easy 30-day refunds",
             "text": "No stress, no fuss"
           }
         }
@@ -130,7 +122,6 @@
       "block_order": [
         "b0",
         "b1",
-        "b2",
         "b3"
       ]
     },
@@ -312,7 +303,7 @@
           "type": "qa",
           "settings": {
             "question": "What if it isn't right for me?",
-            "answer": "<p>You have 30 days to start a return. Just contact us and we'll walk you through it.</p>"
+            "answer": "<p>You have 30 days to request a refund. Just contact us and we'll take care of it.</p>"
           }
         }
       },
@@ -341,13 +332,53 @@
         "heading": "Ready to feel closer?",
         "text": "Your baby, your moment, your pace.",
         "button_label": "Feel closer today",
-        "note": "Free US shipping · Easy 30-day returns"
+        "note": "Free worldwide shipping · Easy 30-day refunds"
       }
+    },
+    "howto": {
+      "type": "how-steps",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three simple steps to start listening",
+        "intro": "A quiet moment and a little gel is all it takes."
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 1: press the power button and wait for the screen to light up",
+            "title": "Press the power button",
+            "text": "Switch on your monitor and wait for the screen to light up."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
+            "title": "Apply the gel",
+            "text": "Spread a small amount of ultrasound gel on your lower abdomen."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
+            "title": "Find the heartbeat",
+            "text": "Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     }
   },
   "order": [
     "main",
     "trust",
+    "howto",
     "wait",
     "closer",
     "specs",

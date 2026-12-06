@@ -150,14 +150,6 @@
         </ul>
       {%- endif -%}
 
-      {%- if s.howto_label != blank -%}
-        <a class="howto" href="{{ routes.root_url }}pages/how-to-use">
-          <span class="howto__steps" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
-          <span class="howto__txt"><strong>{{ s.howto_label }}</strong>{% if s.howto_sub != blank %}<span>{{ s.howto_sub }}</span>{% endif %}</span>
-          {% render 'icon', name: 'arrow' %}
-        </a>
-      {%- endif -%}
-
       <div class="acc">
         {%- for block in section.blocks -%}
           {%- if block.type == 'accordion' or block.type == 'description' -%}
@@ -200,9 +192,7 @@
     { "type": "textarea", "id": "subline", "label": "Short line under it", "default": "Hear the moments you've been waiting for, from the comfort of home." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
     { "type": "text", "id": "delivery_note", "label": "Delivery note", "info": "Optional. Leave empty to hide." },
-    { "type": "text", "id": "trust_line", "label": "Trust line", "default": "Secure checkout · Easy 30-day returns · Real human support" },
-    { "type": "text", "id": "howto_label", "label": "How-to-use link: title", "default": "New to this? See how it works", "info": "Links to /pages/how-to-use. Leave empty to hide." },
-    { "type": "text", "id": "howto_sub", "label": "How-to-use link: small line", "default": "3 simple steps, start to finish" },
+    { "type": "text", "id": "trust_line", "label": "Trust line", "default": "Free worldwide shipping · Secure payments · Easy 30-day refunds" },
     { "type": "checkbox", "id": "show_bonus", "label": "Show the free-gifts image under the button", "default": false },
     { "type": "image_picker", "id": "bonus_image", "label": "Free-gifts image", "info": "Leave empty to use the built-in image." },
     { "type": "text", "id": "bonus_alt", "label": "Free-gifts image description", "default": "Order today and get 4 free gifts: sound enhancing gel, 4 batteries, The Complete Doppler Guide and Overcoming Pregnancy Anxiety" },
