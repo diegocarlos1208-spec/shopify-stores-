@@ -7,6 +7,7 @@
         "subline": "Hear the moments you've been waiting for, from the comfort of home.",
         "button_label": "Add to cart",
         "delivery_note": "",
+        "show_bonus": false,
         "trust_line": "Secure checkout · Easy 30-day returns · Real human support",
         "show_payments": true
       },
