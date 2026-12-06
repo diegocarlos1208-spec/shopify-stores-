@@ -518,15 +518,22 @@ input,textarea,select{font-size:16px}
   .hsteps__step{flex:0 0 78%;scroll-snap-align:center}
 }
 
-/* Color picker (full-size boxes with a color swatch) + full-width add to cart */
-.opt__lead{display:flex;align-items:center;gap:12px;min-width:0}
-.opt__dot{flex:0 0 24px;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(23,18,22,.18)}
+/* Color picker: small pills side by side, each with a color swatch; full-width add to cart */
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.opts legend{float:left;width:100%;margin-bottom:8px}
+.opts legend+*{clear:both}
+.opt__box{display:inline-flex;justify-content:flex-start;gap:9px;padding:7px 14px 7px 8px;border-radius:999px;border-width:2px}
+.opt__lead{display:flex;align-items:center;gap:9px;min-width:0}
+.opt__dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(23,18,22,.18)}
+.opt__t{font-size:.9rem;line-height:1}
+.opt__p{display:none}
 .pf__row{flex-direction:column;align-items:stretch;gap:12px}
 .qty{align-self:flex-start;height:44px}
 .qty button{width:40px}
 .qty input{width:40px}
 .pf__add{flex:none;width:100%}
 @media (max-width:700px){
+  .opt__box{padding:7px 14px 7px 8px;min-height:44px}
   .qty{height:48px}
   .qty button{width:46px}
   .qty input{width:44px}
