@@ -101,7 +101,7 @@
                     data-available="{{ variant.available }}" {% if variant.featured_media %}data-media="{{ variant.featured_media.id }}"{% endif %}
                     {% if variant.id == current_variant.id %}checked{% endif %}>
                   <span class="opt__box">
-                    <span class="opt__lead"><span class="opt__dot" style="background:{% render 'swatch-color', name: variant.title %}"></span><span class="opt__t">{{ variant.title }}</span></span>
+                    <span class="opt__lead"><span class="opt__dot" style="background:{% render 'swatch-color', name: variant.option1 %}"></span><span class="opt__t">{{ variant.option1 }}</span></span>
                     <span class="opt__p">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
                   </span>
                 </label>
