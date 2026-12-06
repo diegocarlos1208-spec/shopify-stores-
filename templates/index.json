@@ -128,31 +128,36 @@
     "audience": {
       "type": "cards",
       "settings": {
-        "style": "photo",
+        "style": "icon",
         "background": "white",
         "eyebrow": "Made for every mom",
-        "heading": "A moment for every kind of mom"
+        "heading": "A moment for every kind of mom",
+        "intro": "Wherever you are on your journey, there's a quiet moment waiting for you.",
+        "button_label": "Feel closer today"
       },
       "blocks": {
         "b0": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Expecting moms",
-            "text": "Hold on to the in-between moments."
+            "text": "Between appointments, the days can feel long. Take a quiet moment, rest your hand on your bump and listen for the little heartbeat you've been waiting to hear. It's a simple way to feel closer to your baby, wherever you are."
           }
         },
         "b1": {
           "type": "card",
           "settings": {
+            "icon": "hand",
             "title": "First-time moms",
-            "text": "Everything is new. Feel more at ease in the quiet moments."
+            "text": "Everything is new, and it's normal to have a lot of questions. A few calm minutes with your monitor can help you feel more at ease and more connected to your baby. It never replaces your provider, but it can make the quiet moments feel a little less lonely."
           }
         },
         "b2": {
           "type": "card",
           "settings": {
+            "icon": "users",
             "title": "The gift-givers",
-            "text": "Give her a moment she'll remember forever."
+            "text": "Looking for a gift that truly means something? Give the mom-to-be a moment she'll remember: sharing her baby's heartbeat with her partner, her parents and the people who love her most. It's simple to use, with easy step-by-step instructions."
           }
         }
       },
