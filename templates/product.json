@@ -114,6 +114,66 @@
       ],
       "settings": {}
     },
+    "videos": {
+      "type": "video-row",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-1.mp4",
+            "caption": ""
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-2.mp4",
+            "caption": ""
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-3.mp4",
+            "caption": ""
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-4.mp4",
+            "caption": ""
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-5.mp4",
+            "caption": ""
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/softbeat-video-6.mp4",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {
+        "eyebrow": "See it in action",
+        "heading": "Real moments, real heartbeats",
+        "intro": "Tap any video to watch and listen."
+      }
+    },
     "wait": {
       "type": "story",
       "settings": {
@@ -414,70 +474,16 @@
         "button_label": "Feel closer today",
         "note": "Free worldwide shipping · Easy 30-day refunds"
       }
-    },
-    "videos": {
-      "type": "video-row",
-      "blocks": {
-        "v1": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-1.mp4"
-          }
-        },
-        "v2": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-2.mp4"
-          }
-        },
-        "v3": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-3.mp4"
-          }
-        },
-        "v4": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-4.mp4"
-          }
-        },
-        "v5": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-5.mp4"
-          }
-        },
-        "v6": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-6.mp4"
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5",
-        "v6"
-      ],
-      "settings": {
-        "eyebrow": "See it in action",
-        "heading": "Real moments, real heartbeats",
-        "intro": "Tap any video to watch and listen."
-      }
     }
   },
   "order": [
     "main",
     "trust",
+    "videos",
     "wait",
     "closer",
     "specs",
     "gift",
-    "videos",
     "howto",
     "reviews",
     "faq",
