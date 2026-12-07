@@ -277,6 +277,76 @@
     },
     "reviews": {
       "type": "reviews-preview",
+      "blocks": {
+        "review_kn9wEi": {
+          "type": "review",
+          "settings": {
+            "name": "Jessica F.",
+            "rating": 5,
+            "text": "I can hear baby's heartbeat every day and I know it's alive and it's okay so I can enjoy my pregnancy. Minimal anxiety now. Feeling pretty decent!",
+            "photo": "shopify://shop_images/rev_1.jpg",
+            "verified": false
+          }
+        },
+        "review_LV66C8": {
+          "type": "review",
+          "settings": {
+            "name": "Sarah L.",
+            "rating": 5,
+            "text": "After going through IVF and a previous loss, this pregnancy has been filled with anxiety. The weeks between appointments felt unbearable. This doppler has honestly been a lifeline — being able to hear my baby’s heartbeat at home gives me a level of reassurance I didn’t think was possible. It doesn’t replace my doctor, but emotionally it’s made such a difference.",
+            "photo": "shopify://shop_images/rev_3.jpg",
+            "verified": false
+          }
+        },
+        "review_CizAaW": {
+          "type": "review",
+          "settings": {
+            "name": "Angelina D.",
+            "rating": 5,
+            "text": "I was worried this might actually make my anxiety worse, but it’s been the opposite. I don’t use it obsessively — just when I need reassurance between appointments. It actually helps me relax",
+            "photo": "shopify://shop_images/rev_2.jpg",
+            "verified": false
+          }
+        },
+        "review_kbMEHH": {
+          "type": "review",
+          "settings": {
+            "name": "Emily H.",
+            "rating": 5,
+            "text": "I worry a lot and this is my first baby. I worry less now, I use it ten minutes before bed. Wasn't hard to learn. I found the heartbeat on the second try",
+            "photo": "shopify://shop_images/rev_4.jpg",
+            "verified": false
+          }
+        },
+        "review_dgQR8J": {
+          "type": "review",
+          "settings": {
+            "name": "Alana P.",
+            "rating": 5,
+            "text": "I've had this for a week and all I can say is, just buy it It is 100% worth it. It saves me so much worry and lets me get on with my day. It's easy to use right out of the box, and finds the heartbeat so well",
+            "photo": "shopify://shop_images/rev_6.jpg",
+            "verified": false
+          }
+        },
+        "review_YeURxW": {
+          "type": "review",
+          "settings": {
+            "name": "Daisy D.",
+            "rating": 5,
+            "text": "The sound is PERFECT! Just like the ultrasound!",
+            "photo": "shopify://shop_images/rev_5.jpg",
+            "verified": false
+          }
+        }
+      },
+      "block_order": [
+        "review_kn9wEi",
+        "review_LV66C8",
+        "review_CizAaW",
+        "review_kbMEHH",
+        "review_dgQR8J",
+        "review_YeURxW"
+      ],
       "settings": {
         "eyebrow": "Real moms",
         "heading": "What moms are saying",
