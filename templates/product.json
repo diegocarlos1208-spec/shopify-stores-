@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -351,50 +360,50 @@
         "b0": {
           "type": "qa",
           "settings": {
-            "question": "What is it, exactly?",
-            "answer": "<p>It's a hand-held baby heartbeat monitor with a 3.0 MHz probe, a clear LCD heart-rate display and a built-in speaker. It's made for quiet, personal moments of connection from home.</p>"
+            "question": "Will I actually be able to hear my baby's heartbeat?",
+            "answer": "<p>The monitor uses a 3.0 MHz Doppler probe to detect sounds. Results vary depending on the stage of pregnancy, your baby's position and other factors. A healthcare professional can help correctly identify the heartbeat.</p>"
           }
         },
         "b1": {
           "type": "qa",
           "settings": {
-            "question": "Is it a medical device?",
-            "answer": "<p>No. It is made for personal bonding and reassurance only. It is <strong>not a medical device</strong> and does not replace prenatal visits, medical advice, diagnosis or treatment. Please keep every appointment your provider recommends, and call them about any concern.</p>"
+            "question": "How early in my pregnancy can I use it?",
+            "answer": "<p>Many moms start to hear a heartbeat from around 12 weeks, but every pregnancy is different. It depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
           }
         },
         "b2": {
           "type": "qa",
           "settings": {
-            "question": "What's in the box?",
-            "answer": "<p>A hand-held monitor with a 3.0 MHz probe and a user manual, plus four free gifts when you order: sound enhancing gel, 4 batteries, The Complete Doppler Guide and the Overcoming Pregnancy Anxiety workbook.</p>"
+            "question": "Is it safe for me and my baby?",
+            "answer": "<p>The device uses ultrasound technology rather than ionizing radiation. It should only be used under the guidance of a qualified healthcare professional.</p>"
           }
         },
         "b3": {
           "type": "qa",
           "settings": {
-            "question": "When can I start using it?",
-            "answer": "<p>Many moms start to hear a heartbeat from around 12 weeks, but every pregnancy is different. It depends on things like your baby's position and your body. Your healthcare provider can tell you what to expect at your stage.</p>"
+            "question": "What if I can't find my baby's heartbeat?",
+            "answer": "<p>There are several reasons why a heartbeat may be difficult to detect. If you're concerned about your baby's wellbeing or notice changes in movement, contact your maternity care provider immediately rather than relying on the device.</p>"
           }
         },
         "b4": {
           "type": "qa",
           "settings": {
-            "question": "What if I can't find anything the first time?",
-            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, move the probe slowly, stay relaxed, and check in with your provider if you're ever worried.</p>"
+            "question": "Can my partner listen with me?",
+            "answer": "<p>Absolutely! The built-in speaker allows your partner and loved ones to listen alongside you. There's also a headphone jack for private listening.</p>"
           }
         },
         "b5": {
           "type": "qa",
           "settings": {
-            "question": "Can I listen privately or share the moment?",
-            "answer": "<p>Both. There's a built-in speaker for sharing with your partner and family, and a 3.5 mm headphone jack for listening on your own.</p>"
+            "question": "Do I need an app or my phone to use it?",
+            "answer": "<p>No. The monitor features a built-in LCD display, speaker and physical controls. There's no need to download an app or connect your phone.</p>"
           }
         },
         "b6": {
           "type": "qa",
           "settings": {
-            "question": "How fast will my order arrive?",
-            "answer": "<p>Orders ship within 1–2 business days. You'll get a tracking email as soon as your order is on its way.</p>"
+            "question": "Can this replace my regular ultrasound appointments?",
+            "answer": "<p>No. SoftBeat is not a substitute for professional prenatal care, ultrasound examinations or medical advice. A heartbeat reading alone cannot confirm your baby's wellbeing.</p>"
           }
         },
         "b7": {
@@ -402,6 +411,13 @@
           "settings": {
             "question": "What if it isn't right for me?",
             "answer": "<p>You have 30 days to request a refund. Just contact us and we'll take care of it.</p>"
+          }
+        },
+        "qa_eNfmRT": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>We offer FREE standard shipping worldwide! Orders are processed and shipped within 24–48 hours, with an estimated delivery time of 8–10 days after dispatch.</p>"
           }
         }
       },
@@ -413,7 +429,8 @@
         "b4",
         "b5",
         "b6",
-        "b7"
+        "b7",
+        "qa_eNfmRT"
       ],
       "settings": {
         "background": "pink",
@@ -440,66 +457,11 @@
         "button_label": "Feel closer today",
         "note": "Free worldwide shipping · Easy 30-day refunds"
       }
-    },
-    "videos": {
-      "type": "video-row",
-      "blocks": {
-        "v1": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-1.mp4"
-          }
-        },
-        "v2": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-2.mp4"
-          }
-        },
-        "v3": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-3.mp4"
-          }
-        },
-        "v4": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-4.mp4"
-          }
-        },
-        "v5": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-5.mp4"
-          }
-        },
-        "v6": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://shop_videos/softbeat-video-6.mp4"
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5",
-        "v6"
-      ],
-      "settings": {
-        "eyebrow": "See it in action",
-        "heading": "Real moments, real heartbeats",
-        "intro": "Tap a video to watch and listen."
-      }
     }
   },
   "order": [
     "main",
     "trust",
-    "videos",
     "howto",
     "wait",
     "closer",
@@ -512,4 +474,3 @@
     "cta"
   ]
 }
-
