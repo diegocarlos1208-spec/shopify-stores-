@@ -1,8 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "settings": {
+        "eyebrow": "",
         "heading": "Every heartbeat is a moment worth hearing.",
         "text": "For the long days between appointments, when all you want is to feel close to them.",
         "button_label": "Feel closer today",
@@ -11,14 +21,6 @@
     },
     "problem": {
       "type": "problem",
-      "settings": {
-        "eyebrow": "Sound familiar?",
-        "heading": "Feeling This Way Isn't Your Fault",
-        "intro": "Most of pregnancy happens in the quiet between appointments, and nobody warns you how long that can feel. If any of this sounds like you, you're not alone.",
-        "callout_icon": "sound",
-        "callout_text": "Our baby heartbeat monitor lets you feel close to your little one,",
-        "callout_highlight": "any time you need it, with the people you love right beside you."
-      },
       "blocks": {
         "b0": {
           "type": "problem",
@@ -49,18 +51,18 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Sound familiar?",
+        "heading": "Feeling This Way Isn't Your Fault",
+        "intro": "Most of pregnancy happens in the quiet between appointments, and nobody warns you how long that can feel. If any of this sounds like you, you're not alone.",
+        "callout_icon": "sound",
+        "callout_text": "Our baby heartbeat monitor lets you feel close to your little one,",
+        "callout_highlight": "any time you need it, with the people you love right beside you."
+      }
     },
     "story": {
       "type": "story",
-      "settings": {
-        "image_side": "left",
-        "background": "white",
-        "eyebrow": "A little closer",
-        "heading": "A quiet moment with your baby, whenever you need it.",
-        "text": "<p>Picture a calm evening at home: your softest blanket, the people you love beside you, and a sound that makes everything else go quiet.</p><p>That's what we made this for. Simple, gentle moments of connection between appointments.</p>",
-        "button_label": "Feel closer today"
-      },
       "blocks": {
         "b0": {
           "type": "point",
@@ -85,21 +87,24 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hpg_1.png",
+        "image_side": "left",
+        "background": "white",
+        "eyebrow": "A little closer",
+        "heading": "A quiet moment with your baby, whenever you need it.",
+        "text": "<p>Picture a calm evening at home: your softest blanket, the people you love beside you, and a sound that makes everything else go quiet.</p><p>That's what we made this for. Simple, gentle moments of connection between appointments.</p>",
+        "button_label": "Feel closer today"
+      }
     },
     "steps": {
       "type": "cards",
-      "settings": {
-        "style": "numbered",
-        "background": "pink",
-        "eyebrow": "Easy as 1-2-3",
-        "heading": "Three quiet minutes, just you and baby.",
-        "button_label": "Feel closer today"
-      },
       "blocks": {
         "b0": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Get comfortable",
             "text": "Find a calm, cozy spot, settle in, and apply a generous amount of ultrasound gel to your lower belly."
           }
@@ -107,6 +112,7 @@
         "b1": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Find the rhythm",
             "text": "Long-press the power button, place the probe low on your belly, and move it slowly until you hear a steady beat."
           }
@@ -114,6 +120,7 @@
         "b2": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Listen and share",
             "text": "Turn the volume up for the room, or plug in headphones for a moment that's just yours."
           }
@@ -123,18 +130,19 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "style": "numbered",
+        "background": "pink",
+        "eyebrow": "Easy as 1-2-3",
+        "heading": "Three quiet minutes, just you and baby.",
+        "intro": "",
+        "closing": "",
+        "button_label": "Feel closer today"
+      }
     },
     "audience": {
       "type": "cards",
-      "settings": {
-        "style": "icon",
-        "background": "white",
-        "eyebrow": "Made for every mom",
-        "heading": "A moment for every kind of mom",
-        "intro": "Wherever you are on your journey, there's a quiet moment waiting for you.",
-        "button_label": "Feel closer today"
-      },
       "blocks": {
         "b0": {
           "type": "card",
@@ -165,13 +173,24 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "style": "icon",
+        "background": "white",
+        "eyebrow": "Made for every mom",
+        "heading": "A moment for every kind of mom",
+        "intro": "Wherever you are on your journey, there's a quiet moment waiting for you.",
+        "closing": "",
+        "button_label": "Feel closer today"
+      }
     },
     "reviews": {
       "type": "reviews-preview",
       "settings": {
         "eyebrow": "Real moms",
-        "heading": "What moms are saying"
+        "heading": "What moms are saying",
+        "intro": "",
+        "button_label": "Read all reviews"
       }
     },
     "trust": {
@@ -206,17 +225,11 @@
         "b0",
         "b1",
         "b3"
-      ]
+      ],
+      "settings": {}
     },
     "faq": {
       "type": "faq",
-      "settings": {
-        "background": "pink",
-        "eyebrow": "Good to know",
-        "heading": "Questions, answered",
-        "open_first": true,
-        "contact_text": "Still wondering about something?"
-      },
       "blocks": {
         "b0": {
           "type": "qa",
@@ -284,7 +297,15 @@
         "b5",
         "b6",
         "b7"
-      ]
+      ],
+      "settings": {
+        "background": "pink",
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "intro": "",
+        "open_first": true,
+        "contact_text": "Still wondering about something?"
+      }
     },
     "cta": {
       "type": "cta-band",
