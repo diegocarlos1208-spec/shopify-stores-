@@ -1,16 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {
-        "headline": "Feel closer, between every appointment",
-        "subline": "Hear the moments you've been waiting for, from the comfort of home.",
-        "button_label": "Add to cart",
-        "delivery_note": "",
-        "show_bonus": false,
-        "trust_line": "Free worldwide shipping · Secure payments · Easy 30-day refunds",
-        "show_payments": true
-      },
       "blocks": {
         "b0": {
           "type": "highlight",
@@ -66,7 +66,18 @@
         "b4",
         "b7",
         "b9"
-      ]
+      ],
+      "settings": {
+        "badge": "",
+        "headline": "Feel closer, between every appointment",
+        "subline": "Hear the moments you've been waiting for, from the comfort of home.",
+        "button_label": "Add to cart",
+        "delivery_note": "",
+        "trust_line": "Free worldwide shipping · Secure payments · Easy 30-day refunds",
+        "show_bonus": false,
+        "bonus_alt": "Order today and get 4 free gifts: sound enhancing gel, 4 batteries, The Complete Doppler Guide and Overcoming Pregnancy Anxiety",
+        "show_payments": true
+      }
     },
     "trust": {
       "type": "trust-strip",
@@ -100,36 +111,74 @@
         "b0",
         "b1",
         "b3"
-      ]
+      ],
+      "settings": {}
+    },
+    "howto": {
+      "type": "how-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 1: press the power button and wait for the screen to light up",
+            "title": "Press the power button",
+            "text": "Switch on your monitor and wait for the screen to light up."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
+            "title": "Apply the gel",
+            "text": "Spread a small amount of ultrasound gel on your lower abdomen."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
+            "title": "Find the heartbeat",
+            "text": "Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three simple steps to start listening",
+        "intro": "A quiet moment and a little gel is all it takes."
+      }
     },
     "wait": {
       "type": "story",
       "settings": {
+        "image": "shopify://shop_images/Pdp_img_1.png",
         "image_side": "right",
         "background": "pink",
         "eyebrow": "Because the wait is hard",
         "heading": "Some nights, the wait between appointments feels endless.",
-        "text": "<p>You're tired, you're hopeful, you're a little bit worried, and you just want to be close to your baby. That's love, and it deserves a quiet moment of its own.</p>"
+        "text": "<p>You're tired, you're hopeful, you're a little bit worried, and you just want to be close to your baby. That's love, and it deserves a quiet moment of its own.</p>",
+        "button_label": ""
       }
     },
     "closer": {
       "type": "story",
       "settings": {
+        "image": "shopify://shop_images/Pdp_img_2.png",
         "image_side": "left",
         "background": "white",
         "eyebrow": "Feel closer, instantly",
         "heading": "A sound you'll remember long after.",
-        "text": "<p>Sit back, breathe slowly, and let the world go quiet. Whether it's your first baby or your third, these small moments become the memories you keep.</p><p>And because there's a built-in speaker, your partner can be right there with you.</p>"
+        "text": "<p>Sit back, breathe slowly, and let the world go quiet. Whether it's your first baby or your third, these small moments become the memories you keep.</p><p>And because there's a built-in speaker, your partner can be right there with you.</p>",
+        "button_label": ""
       }
     },
     "specs": {
       "type": "cards",
-      "settings": {
-        "style": "icon",
-        "background": "white",
-        "eyebrow": "At a glance",
-        "heading": "Simple, clear and easy to hold"
-      },
       "blocks": {
         "b0": {
           "type": "card",
@@ -160,11 +209,21 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "style": "icon",
+        "background": "white",
+        "eyebrow": "At a glance",
+        "heading": "Simple, clear and easy to hold",
+        "intro": "",
+        "closing": "",
+        "button_label": ""
+      }
     },
     "gift": {
       "type": "story",
       "settings": {
+        "image": "shopify://shop_images/Pdp_img_3.png",
         "image_side": "right",
         "background": "pink",
         "eyebrow": "The gift she'll remember",
@@ -175,16 +234,11 @@
     },
     "steps": {
       "type": "cards",
-      "settings": {
-        "style": "numbered",
-        "background": "white",
-        "eyebrow": "Easy as 1-2-3",
-        "heading": "Three quiet minutes, just you and baby."
-      },
       "blocks": {
         "b0": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Get comfortable",
             "text": "Find a calm, cozy spot, settle in, and apply a generous amount of ultrasound gel to your lower belly."
           }
@@ -192,6 +246,7 @@
         "b1": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Find the rhythm",
             "text": "Long-press the power button, place the probe low on your belly, and move it slowly until you hear a steady beat."
           }
@@ -199,6 +254,7 @@
         "b2": {
           "type": "card",
           "settings": {
+            "icon": "heart",
             "title": "Listen and share",
             "text": "Turn the volume up for the room, or plug in headphones for a moment that's just yours."
           }
@@ -208,24 +264,28 @@
         "b0",
         "b1",
         "b2"
-      ]
+      ],
+      "settings": {
+        "style": "numbered",
+        "background": "white",
+        "eyebrow": "Easy as 1-2-3",
+        "heading": "Three quiet minutes, just you and baby.",
+        "intro": "",
+        "closing": "",
+        "button_label": ""
+      }
     },
     "reviews": {
       "type": "reviews-preview",
       "settings": {
         "eyebrow": "Real moms",
-        "heading": "What moms are saying"
+        "heading": "What moms are saying",
+        "intro": "",
+        "button_label": "Read all reviews"
       }
     },
     "faq": {
       "type": "faq",
-      "settings": {
-        "background": "pink",
-        "eyebrow": "Good to know",
-        "heading": "Questions, answered",
-        "open_first": true,
-        "contact_text": "Still wondering about something?"
-      },
       "blocks": {
         "b0": {
           "type": "qa",
@@ -293,7 +353,15 @@
         "b5",
         "b6",
         "b7"
-      ]
+      ],
+      "settings": {
+        "background": "pink",
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "intro": "",
+        "open_first": true,
+        "contact_text": "Still wondering about something?"
+      }
     },
     "notice": {
       "type": "notice",
@@ -311,45 +379,6 @@
         "button_label": "Feel closer today",
         "note": "Free worldwide shipping · Easy 30-day refunds"
       }
-    },
-    "howto": {
-      "type": "how-steps",
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "Three simple steps to start listening",
-        "intro": "A quiet moment and a little gel is all it takes."
-      },
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 1: press the power button and wait for the screen to light up",
-            "title": "Press the power button",
-            "text": "Switch on your monitor and wait for the screen to light up."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
-            "title": "Apply the gel",
-            "text": "Spread a small amount of ultrasound gel on your lower abdomen."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
-            "title": "Find the heartbeat",
-            "text": "Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ]
     }
   },
   "order": [
