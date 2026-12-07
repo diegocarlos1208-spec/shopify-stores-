@@ -15,25 +15,29 @@
         "b0": {
           "type": "highlight",
           "settings": {
-            "text": "3.0 MHz probe for clear, steady listening"
+            "icon": "x",
+            "text": "Counting the days between appointments, wishing you could hear that heartbeat right now."
           }
         },
         "b1": {
           "type": "highlight",
           "settings": {
-            "text": "Easy-to-read LCD display with a heart-rate (BPM) readout"
+            "icon": "x",
+            "text": "Lying awake at night, hand on your belly, wondering if everything is okay."
           }
         },
         "b2": {
           "type": "highlight",
           "settings": {
-            "text": "Built-in speaker, plus a headphone jack for private listening"
+            "icon": "x",
+            "text": "Your partner feeling left out of a pregnancy they can't see or feel yet."
           }
         },
         "b3": {
           "type": "highlight",
           "settings": {
-            "text": "Simple controls: one button for power, one for volume"
+            "icon": "x",
+            "text": "Anxious, alone and searching the internet at 2 a.m. for something to ease your mind."
           }
         },
         "b4": {

@@ -354,7 +354,7 @@ body{overflow-x:clip}
 @media (max-width:420px){.pf__add{padding-left:14px;padding-right:14px;letter-spacing:.02em;font-size:.9rem}}
 
 /* Key points under the price */
-.hl{list-style:none;display:grid;gap:8px;margin:0 0 20px}
+.hl{list-style:none;display:grid;gap:10px;margin:0 0 20px}
 .hl:empty{display:none}
 .hl li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--ink)}
 .hl .icon{flex:0 0 20px;width:20px;height:20px;color:var(--burgundy);margin-top:3px}
