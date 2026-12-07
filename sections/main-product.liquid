@@ -79,7 +79,7 @@
 
       <ul class="hl">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'highlight' -%}{%- assign hl_icon = block.settings.icon | default: 'check' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: hl_icon %}<span>{{ block.settings.text }}</span></li>{%- endif -%}
+          {%- if block.type == 'highlight' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ block.settings.text }}</span></li>{%- endif -%}
         {%- endfor -%}
       </ul>
 
@@ -201,13 +201,8 @@
   "blocks": [
     {
       "type": "highlight",
-      "name": "Key point / pain point",
-      "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
-          { "value": "check", "label": "Check mark" }, { "value": "x", "label": "Cross (pain point)" }, { "value": "heart", "label": "Heart" }
-        ] },
-        { "type": "text", "id": "text", "label": "Text", "default": "Key point" }
-      ]
+      "name": "Key point (check mark)",
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Key point" } ]
     },
     {
       "type": "accordion",

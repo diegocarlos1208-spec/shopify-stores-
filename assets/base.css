@@ -477,7 +477,7 @@ input,textarea,select{font-size:16px}
   .pdp__sub{font-size:.95rem;margin-bottom:14px}
   .pdp__info{display:flex;flex-direction:column}
   .pdp__info>*{order:0}
-  .pdp__info>.hl{order:1;margin:18px 0 6px}
+  .pdp__info>.hl{margin:4px 0 18px}
   .pdp__info>.acc{order:2}
   .pdp__info .price{margin-bottom:16px}
   .opt__box{padding:14px 16px}

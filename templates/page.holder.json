@@ -15,29 +15,25 @@
         "b0": {
           "type": "highlight",
           "settings": {
-            "icon": "x",
-            "text": "Counting the days between appointments, wishing you could hear that heartbeat right now."
+            "text": "Counting the days until your next appointment."
           }
         },
         "b1": {
           "type": "highlight",
           "settings": {
-            "icon": "x",
-            "text": "Lying awake at night, hand on your belly, wondering if everything is okay."
+            "text": "Lying awake, wondering if everything is okay."
           }
         },
         "b2": {
           "type": "highlight",
           "settings": {
-            "icon": "x",
-            "text": "Your partner feeling left out of a pregnancy they can't see or feel yet."
+            "text": "Your partner feeling left out of the pregnancy."
           }
         },
         "b3": {
           "type": "highlight",
           "settings": {
-            "icon": "x",
-            "text": "Anxious, alone and searching the internet at 2 a.m. for something to ease your mind."
+            "text": "Anxious and alone, searching the internet at 2 a.m."
           }
         },
         "b4": {
