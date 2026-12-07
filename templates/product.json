@@ -114,45 +114,6 @@
       ],
       "settings": {}
     },
-    "howto": {
-      "type": "how-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 1: press the power button and wait for the screen to light up",
-            "title": "Press the power button",
-            "text": "Switch on your monitor and wait for the screen to light up."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
-            "title": "Apply the gel",
-            "text": "Spread a small amount of ultrasound gel on your lower abdomen."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
-            "title": "Find the heartbeat",
-            "text": "Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "Three simple steps to start listening",
-        "intro": "A quiet moment and a little gel is all it takes."
-      }
-    },
     "wait": {
       "type": "story",
       "settings": {
@@ -232,47 +193,43 @@
         "button_label": "Give the gift"
       }
     },
-    "steps": {
-      "type": "cards",
+    "howto": {
+      "type": "how-steps",
       "blocks": {
-        "b0": {
-          "type": "card",
+        "s1": {
+          "type": "step",
           "settings": {
-            "icon": "heart",
-            "title": "Get comfortable",
-            "text": "Find a calm, cozy spot, settle in, and apply a generous amount of ultrasound gel to your lower belly."
+            "alt": "Step 1: press the power button and wait for the screen to light up",
+            "title": "Press the power button",
+            "text": "Switch on your monitor and wait for the screen to light up."
           }
         },
-        "b1": {
-          "type": "card",
+        "s2": {
+          "type": "step",
           "settings": {
-            "icon": "heart",
-            "title": "Find the rhythm",
-            "text": "Long-press the power button, place the probe low on your belly, and move it slowly until you hear a steady beat."
+            "alt": "Step 2: spread a small amount of ultrasound gel on your lower abdomen",
+            "title": "Apply the gel",
+            "text": "Spread a small amount of ultrasound gel on your lower abdomen."
           }
         },
-        "b2": {
-          "type": "card",
+        "s3": {
+          "type": "step",
           "settings": {
-            "icon": "heart",
-            "title": "Listen and share",
-            "text": "Turn the volume up for the room, or plug in headphones for a moment that's just yours."
+            "alt": "Step 3: slowly move the probe over your belly until you hear a steady heartbeat",
+            "title": "Find the heartbeat",
+            "text": "Slowly move the probe across your belly until you hear a steady heartbeat and see the BPM on the screen."
           }
         }
       },
       "block_order": [
-        "b0",
-        "b1",
-        "b2"
+        "s1",
+        "s2",
+        "s3"
       ],
       "settings": {
-        "style": "numbered",
-        "background": "white",
-        "eyebrow": "Easy as 1-2-3",
-        "heading": "Three quiet minutes, just you and baby.",
-        "intro": "",
-        "closing": "",
-        "button_label": ""
+        "eyebrow": "How it works",
+        "heading": "Three simple steps to start listening",
+        "intro": "A quiet moment and a little gel is all it takes."
       }
     },
     "reviews": {
@@ -462,12 +419,11 @@
   "order": [
     "main",
     "trust",
-    "howto",
     "wait",
     "closer",
     "specs",
     "gift",
-    "steps",
+    "howto",
     "reviews",
     "faq",
     "notice",
