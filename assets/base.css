@@ -544,3 +544,19 @@ input,textarea,select{font-size:16px}
 /* free gifts image on the product page (off by default) */
 .bonus{margin:18px 0 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--pink-soft)}
 .bonus__img{width:100%;height:auto;display:block}
+
+/* Video row: vertical videos, swipeable on phones */
+.vids{padding:56px 0 8px}
+.vids__head{max-width:640px;margin:0 auto 26px;text-align:center}
+.vids__head h2{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;color:var(--burgundy-deep);text-wrap:balance;margin-bottom:8px}
+.vids__row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:1180px;margin:0 auto}
+.vids__item{min-width:0}
+.vids__frame{position:relative;aspect-ratio:9/16;border-radius:var(--radius-sm);overflow:hidden;background:var(--black);box-shadow:var(--shadow)}
+.vids__frame video,.vids__frame .vids__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vids__item figcaption{margin-top:8px;font-size:.85rem;color:var(--ink-soft);text-align:center}
+@media (max-width:980px){
+  .vids__row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .vids__row::-webkit-scrollbar{display:none}
+  .vids__item{flex:0 0 58%;max-width:260px;scroll-snap-align:center}
+}
+@media (max-width:560px){.vids{padding:40px 0 4px}.vids__item{flex-basis:64%}}

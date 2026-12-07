@@ -221,4 +221,10 @@
 
   function init() { initNav(); initDrawer(); initProduct(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  // video row: only one video plays at a time
+  document.addEventListener('play', function (e) {
+    if (!e.target || e.target.tagName !== 'VIDEO' || !e.target.closest('.vids')) return;
+    document.querySelectorAll('.vids video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
 })();
