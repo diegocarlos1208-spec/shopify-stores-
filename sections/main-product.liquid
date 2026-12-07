@@ -146,7 +146,9 @@
 
       {%- if s.show_payments -%}
         <ul class="pay" aria-label="Accepted payments">
-          <li>Visa</li><li>Mastercard</li><li>Amex</li><li>Apple Pay</li><li>Google Pay</li><li>Shop Pay</li><li>PayPal</li>
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'pay__icon' }}</li>
+          {%- endfor -%}
         </ul>
       {%- endif -%}
 
