@@ -79,7 +79,7 @@
 
       <ul class="hl">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'highlight' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon | default: 'check' %}<span>{{ block.settings.text }}</span></li>{%- endif -%}
+          {%- if block.type == 'highlight' -%}{%- assign hl_icon = block.settings.icon | default: 'check' -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: hl_icon %}<span>{{ block.settings.text }}</span></li>{%- endif -%}
         {%- endfor -%}
       </ul>
 
