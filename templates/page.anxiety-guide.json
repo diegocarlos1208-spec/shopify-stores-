@@ -60,10 +60,6 @@
       },
       "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
       "settings": {
-        "pdf_heading": "Take it with you",
-        "pdf_text": "Get the interactive PDF workbook. Type your name, tick off your calm tracker, fill in your worry notebook and tap the hotlines to call. Opens in any PDF viewer.",
-        "pdf_url": "https://cdn.shopify.com/s/files/1/0611/6284/8385/files/Softbeat-Calm-Between-Appointments-Guide.pdf?v=1797398812",
-        "pdf_label": "Download the PDF",
         "eyebrow": "A free guide from Softbeat",
         "heading": "Calm Between Appointments",
         "intro": "A 6-page guide to easing pregnancy anxiety, with small steps you can use tonight.",
