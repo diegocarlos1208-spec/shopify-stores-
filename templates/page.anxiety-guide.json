@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "guide": {
+      "type": "guide-book",
+      "blocks": {
+        "p1": {
+          "type": "page",
+          "settings": {
+            "heading": "You're not alone in this",
+            "body": "<p>If your mind keeps racing with <em>\"Is everything okay? Did I do something wrong? What if…\"</em> you are far from alone. Worry is one of the most common parts of pregnancy, even in the happiest ones.</p><p>This short guide has six pages of gentle, practical ways to feel steadier between appointments. Take it one page at a time. There is nothing to get right.</p>",
+            "tip_label": "Start here",
+            "tip": "Rest one hand on your belly. Breathe out slowly, a little longer than you breathe in. That's page one done."
+          }
+        },
+        "p2": {
+          "type": "page",
+          "settings": {
+            "heading": "Why pregnancy makes worry so loud",
+            "body": "<p>Several things stack up at once:</p><ul><li><strong>Big hormone shifts</strong> that can make feelings stronger and sleep lighter.</li><li><strong>Long gaps</strong> between appointments, when you can't see or hear how things are going.</li><li><strong>A lot of unknowns</strong> that nobody can fully answer in advance.</li><li><strong>The internet</strong>, which tends to show the rarest, scariest stories first.</li></ul><p>Anxiety is often a caring mind working overtime. It does not mean something is wrong with you, and it does not mean you'll be less of a mom.</p>",
+            "tip_label": "Remember",
+            "tip": "A worry is not a prediction. It's a thought, and thoughts pass."
+          }
+        },
+        "p3": {
+          "type": "page",
+          "settings": {
+            "heading": "Calm your body first",
+            "body": "<p>When anxiety spikes, your body is in alarm mode. It's easier to settle the body than to argue with the thoughts, so start there.</p><ol><li><strong>The long exhale.</strong> Breathe in through your nose for 4 counts, then out through your mouth for 6. Repeat for two minutes.</li><li><strong>The 5-4-3-2-1 reset.</strong> Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste.</li><li><strong>A cue of warmth.</strong> A warm shower, a cup of something warm, or cool water on your wrists.</li></ol>",
+            "tip_label": "Try this tonight",
+            "tip": "Dim the lights, put on soft music and take ten slow breaths with a hand on your bump."
+          }
+        },
+        "p4": {
+          "type": "page",
+          "settings": {
+            "heading": "Quiet the 2 a.m. spiral",
+            "body": "<p>Racing thoughts love the middle of the night. Give them somewhere to go:</p><ol><li><strong>Name it.</strong> Say to yourself, \"I'm having an anxious thought.\" It creates a little space.</li><li><strong>Ask: fact or fear?</strong> What do I actually know right now, and what am I imagining?</li><li><strong>Write it down.</strong> Keep a worry notebook by your bed. Once it's on paper, your brain can let go.</li><li><strong>Use a worry window.</strong> Choose ten minutes a day to think about worries on purpose. When one pops up outside it, tell it, \"Later, at 6 p.m.\"</li><li><strong>Close the search tabs.</strong> Make a rule of no symptom searching after 9 p.m. Save the question for your provider instead.</li></ol>",
+            "tip_label": "Swap this",
+            "tip": "Change \"What if something is wrong?\" into \"What do I know right now, and who can I ask?\""
+          }
+        },
+        "p5": {
+          "type": "page",
+          "settings": {
+            "heading": "Build your circle and your plan",
+            "body": "<p>You were never meant to carry this alone.</p><ul><li><strong>Tell one person the truth.</strong> Not \"I'm fine,\" but how you really feel. Your partner, a friend or your mom can listen.</li><li><strong>Bring your partner in.</strong> Let them come to appointments, ask questions and share the quiet moments with you.</li><li><strong>Keep a questions list.</strong> Write worries in a note on your phone and bring it to every visit. It's okay to ask for reassurance.</li><li><strong>Look after the basics.</strong> Regular meals, water, daylight, rest and gentle movement your provider has approved all make worries easier to carry.</li><li><strong>Find your people.</strong> A prenatal class or a moms-to-be group reminds you how normal your feelings are.</li></ul>",
+            "tip_label": "Do this today",
+            "tip": "Start a \"Questions for my provider\" note on your phone and add to it instead of searching online."
+          }
+        },
+        "p6": {
+          "type": "page",
+          "settings": {
+            "heading": "When to reach out for help",
+            "body": "<p><strong>Talk to your doctor or midwife</strong> if worry takes up most of your days for two weeks or more, if you're struggling to sleep or eat, if you have panic attacks, if you can't enjoy things you usually love, or if you have thoughts that frighten you. Anxiety in pregnancy is common and very treatable.</p><p><strong>Call your provider or go to the hospital right away</strong> for any physical concern, such as a change or decrease in your baby's movements, bleeding, severe pain or fluid leaking. Don't wait, and don't rely on any home device to tell you everything is fine.</p><ul><li><strong>National Maternal Mental Health Hotline (US):</strong> call or text 1-833-852-6262, free, 24/7.</li><li><strong>Postpartum Support International HelpLine (US):</strong> call or text 1-800-944-4773.</li><li><strong>If you feel unsafe or in crisis (US):</strong> call or text 988, or call 911.</li><li><strong>Outside the US:</strong> contact your local emergency number or your health provider.</li></ul>",
+            "tip_label": "A last thought",
+            "tip": "Asking for help is not a sign you're failing. It's one of the most caring things you can do for yourself and your baby."
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "eyebrow": "A free guide from Softbeat",
+        "heading": "Calm Between Appointments",
+        "intro": "A 6-page guide to easing pregnancy anxiety, with small steps you can use tonight.",
+        "note": "This guide is for general encouragement and education only. It is not medical advice, diagnosis or treatment. Always speak with your doctor or midwife about your health and your baby's."
+      }
+    }
+  },
+  "order": ["guide"]
+}

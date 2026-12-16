@@ -560,3 +560,31 @@ input,textarea,select{font-size:16px}
   .vids__item{flex:0 0 58%;max-width:260px;scroll-snap-align:center}
 }
 @media (max-width:560px){.vids{padding:40px 0 4px}.vids__item{flex-basis:64%}}
+
+/* Guide book (page.anxiety-guide) */
+.guide{padding:56px 0 72px}
+.guide__head{max-width:620px;margin:0 auto 30px;text-align:center}
+.guide__head h1{font-size:clamp(1.9rem,4.4vw,2.8rem);color:var(--burgundy-deep);text-wrap:balance;margin:6px 0 12px}
+.book{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 28px 26px}
+.book__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.book__count{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.book__dots{display:flex;gap:8px}
+.book__dot{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.book__dot.is-on{background:var(--burgundy)}
+.book__dot:focus-visible,.book__btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.book__page{min-height:340px}
+.book__page + .book__page{margin-top:34px;padding-top:30px;border-top:1px dashed var(--line)}
+.book.is-js .book__page + .book__page{margin-top:0;padding-top:0;border-top:0}
+.book__label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:8px}
+.book__page h2{font-size:clamp(1.5rem,3.2vw,2rem);color:var(--burgundy-deep);margin-bottom:16px;text-wrap:balance}
+.book__body{max-width:62ch}
+.book__body p,.book__body li{font-size:1.02rem;line-height:1.75;color:var(--ink)}
+.book__body p + p,.book__body p + ol,.book__body p + ul,.book__body ol + p,.book__body ul + p{margin-top:14px}
+.book__body ol,.book__body ul{padding-left:1.3em;display:grid;gap:8px}
+.book__tip{margin-top:24px;background:var(--pink-soft);border-radius:var(--radius-sm);padding:16px 20px;max-width:62ch}
+.book__tip strong{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.book__tip p{font-size:.98rem;color:var(--burgundy-deep)}
+.book__nav{display:none;justify-content:space-between;gap:12px;margin-top:28px}
+.book.is-js .book__nav{display:flex}
+.guide__note{max-width:620px;margin:22px auto 0;text-align:center;font-size:.82rem;color:var(--ink-soft)}
+@media (max-width:560px){.guide{padding:36px 0 56px}.book{padding:18px 18px 22px}.book__page{min-height:0}.book__btn{padding:13px 18px;font-size:.85rem}}

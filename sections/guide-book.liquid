@@ -1,0 +1,102 @@
+{%- assign s = section.settings -%}
+<section class="guide">
+  <div class="wrap wrap--narrow">
+    <div class="guide__head">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow center">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1>{{ s.heading }}</h1>{%- endif -%}
+      {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
+    </div>
+
+    {%- assign total = section.blocks.size -%}
+    <div class="book" data-book>
+      <div class="book__bar">
+        <span class="book__count" data-count aria-live="polite">Page 1 of {{ total }}</span>
+        <div class="book__dots" role="tablist" aria-label="Pages">
+          {%- for block in section.blocks -%}
+            <button type="button" class="book__dot" data-dot="{{ forloop.index0 }}" aria-label="Go to page {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="book__pages">
+        {%- for block in section.blocks -%}
+          <article class="book__page" data-page {{ block.shopify_attributes }}>
+            <p class="book__label">Page {{ forloop.index }}</p>
+            <h2>{{ block.settings.heading }}</h2>
+            <div class="book__body">{{ block.settings.body }}</div>
+            {%- if block.settings.tip != blank -%}
+              <aside class="book__tip">
+                <strong>{{ block.settings.tip_label | default: 'Try this' }}</strong>
+                <p>{{ block.settings.tip }}</p>
+              </aside>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <div class="book__nav">
+        <button type="button" class="btn btn--ghost book__btn" data-prev>&larr; Previous</button>
+        <button type="button" class="btn book__btn" data-next>Next page &rarr;</button>
+      </div>
+    </div>
+
+    {%- if s.note != blank -%}<p class="guide__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+
+<script>
+(function(){
+  var book = document.currentScript.previousElementSibling.querySelector('[data-book]');
+  if (!book) return;
+  var pages = [].slice.call(book.querySelectorAll('[data-page]'));
+  var dots = [].slice.call(book.querySelectorAll('[data-dot]'));
+  var count = book.querySelector('[data-count]');
+  var prev = book.querySelector('[data-prev]');
+  var next = book.querySelector('[data-next]');
+  var i = 0;
+  book.classList.add('is-js');
+  function show(n, scroll){
+    i = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach(function(p, k){ p.hidden = k !== i; });
+    dots.forEach(function(d, k){ d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    count.textContent = 'Page ' + (i + 1) + ' of ' + pages.length;
+    prev.disabled = i === 0;
+    next.disabled = i === pages.length - 1;
+    if (scroll) { var top = book.getBoundingClientRect().top + window.pageYOffset - 80; window.scrollTo({ top: top, behavior: 'smooth' }); }
+  }
+  prev.addEventListener('click', function(){ show(i - 1, true); });
+  next.addEventListener('click', function(){ show(i + 1, true); });
+  dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.getAttribute('data-dot'), true); }); });
+  book.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') show(i + 1, false);
+    if (e.key === 'ArrowLeft') show(i - 1, false);
+  });
+  show(0, false);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Guide book",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A free guide" },
+    { "type": "text", "id": "heading", "label": "Title" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "textarea", "id": "note", "label": "Small note under the book" }
+  ],
+  "blocks": [
+    {
+      "type": "page",
+      "name": "Page",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Page title" },
+        { "type": "richtext", "id": "body", "label": "Page text" },
+        { "type": "text", "id": "tip_label", "label": "Box label", "default": "Try this" },
+        { "type": "textarea", "id": "tip", "label": "Box text (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Guide book" }]
+}
+{% endschema %}
