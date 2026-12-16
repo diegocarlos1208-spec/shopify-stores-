@@ -418,7 +418,7 @@
           "type": "qa",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>We offer FREE standard shipping worldwide! Orders are processed and shipped within 24–48 hours, with an estimated delivery time of 8–10 days after dispatch.</p>"
+            "answer": "<p>We offer FREE standard shipping worldwide! Your order will be on its way to you soon, and you'll get a tracking email as soon as it ships.</p>"
           }
         }
       },
