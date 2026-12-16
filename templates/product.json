@@ -131,24 +131,10 @@
             "caption": ""
           }
         },
-        "v3": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-3.mp4",
-            "caption": ""
-          }
-        },
         "v4": {
           "type": "video",
           "settings": {
             "video": "shopify://files/videos/softbeat-video-4.mp4",
-            "caption": ""
-          }
-        },
-        "v5": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/softbeat-video-5.mp4",
             "caption": ""
           }
         },
@@ -163,9 +149,7 @@
       "block_order": [
         "v1",
         "v2",
-        "v3",
         "v4",
-        "v5",
         "v6"
       ],
       "settings": {
