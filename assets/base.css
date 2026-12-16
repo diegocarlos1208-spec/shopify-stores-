@@ -592,3 +592,40 @@ input,textarea,select{font-size:16px}
 .guide__dl-text{flex:1 1 320px;font-size:.95rem;color:var(--burgundy-deep);line-height:1.55}
 .guide__dl-text strong{font-family:var(--serif);font-size:1.2rem;font-weight:600}
 @media (max-width:560px){.guide__dl{padding:18px}.guide__dl .btn{width:100%}}
+
+/* ---------- Buy 1 / Buy 2 offers + "everything you get" box ---------- */
+.offers{border:0;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.offers legend{float:left;width:100%;margin-bottom:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.offers legend+*{clear:both}
+.offer{position:relative;display:block;cursor:pointer}
+.offer input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.offer__box{display:flex;align-items:center;gap:12px;padding:15px 16px;border:2px solid var(--line);border-radius:var(--radius-sm);background:#fff;transition:border-color .15s ease,background .15s ease}
+.offer:hover .offer__box{border-color:var(--pink)}
+.offer.is-on .offer__box,.offer input:checked~.offer__box{border-color:var(--burgundy);background:var(--pink-soft)}
+.offer input:focus-visible~.offer__box{outline:2px solid var(--black);outline-offset:2px}
+.offer__radio{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;position:relative}
+.offer.is-on .offer__radio{border-color:var(--burgundy)}
+.offer.is-on .offer__radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--burgundy)}
+.offer__main{flex:1;min-width:0;display:grid;gap:2px}
+.offer__t{font-weight:700;color:var(--burgundy-deep)}
+.offer__t em{font-style:normal;font-weight:600;color:var(--burgundy);font-size:.86rem}
+.offer__sub{font-size:.82rem;line-height:1.35;color:var(--ink-soft)}
+.offer__p{text-align:right;white-space:nowrap;font-size:1.05rem;color:var(--burgundy);line-height:1.2}
+.offer__p b{font-weight:700;display:block}
+.offer__p s{font-size:.82rem;color:var(--ink-soft);font-weight:400}
+.offer--best .offer__box{padding-top:22px}
+.offer__tag{position:absolute;top:-10px;left:14px;z-index:1;background:var(--burgundy);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.offer__pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:-4px;padding:12px 16px 14px;border:2px solid var(--burgundy);border-top:0;border-radius:0 0 var(--radius-sm) var(--radius-sm);background:var(--pink-soft)}
+.offer__pick[hidden]{display:none}
+.offer.is-on .offer__box{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.offer__sel{flex:1 1 140px;display:grid;gap:4px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.offer__sel select{font:inherit;font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--burgundy-deep);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.inc{margin:0 0 16px;padding:16px 18px;border:2px dashed var(--pink);border-radius:var(--radius-sm);background:#fff}
+.inc__h{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy)}
+.inc__list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.inc__list li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;line-height:1.35}
+.inc__list li svg{flex:0 0 18px;width:18px;height:18px;margin-top:1px;color:var(--burgundy)}
+.inc__list li span{flex:1;min-width:0}
+.inc__list i{font-style:normal;color:var(--ink-soft);font-size:.82rem}
+.inc__free{flex:0 0 auto;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--burgundy);background:var(--pink-soft);padding:3px 9px;border-radius:999px}
+.inc__note{margin:12px 0 0;font-size:.8rem;color:var(--ink-soft)}

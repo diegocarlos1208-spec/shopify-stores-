@@ -186,15 +186,60 @@
     if (minus) minus.addEventListener('click', function () { qtyEl.value = Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1); });
     if (plus) plus.addEventListener('click', function () { qtyEl.value = (parseInt(qtyEl.value, 10) || 1) + 1; });
 
+    // buy 1 / buy 2 offer (the 2nd Doppler is half price, applied by an automatic discount at checkout)
+    var offerEls = form.querySelectorAll('[data-offer]');
+    var pickBox = form.querySelector('[data-offer-pick]');
+    var units = form.querySelectorAll('[data-unit]');
+    var price2El = form.querySelector('[data-offer-price="2"]');
+    var was2El = form.querySelector('[data-offer-was="2"]');
+    var save2El = form.querySelector('[data-offer-save]');
+    var barPriceEl = root.querySelector('[data-price-now-bar]');
+    function offerQty() {
+      var c = form.querySelector('[data-offer]:checked');
+      return c ? parseInt(c.value, 10) : 1;
+    }
+    function unitPrice(sel) { var o = sel.options[sel.selectedIndex]; return o ? parseInt(o.getAttribute('data-price'), 10) : 0; }
+    function offer2Totals() {
+      var a = units[0] ? unitPrice(units[0]) : 0, b = units[1] ? unitPrice(units[1]) : a;
+      var total = a + b - Math.floor(Math.min(a, b) / 2 + 0.5);
+      return { was: a + b, total: total };
+    }
+    function refreshOffers() {
+      var two = offerQty() === 2;
+      form.querySelectorAll('.offer').forEach(function (l) { var i = l.querySelector('[data-offer]'); l.classList.toggle('is-on', !!(i && i.checked)); });
+      if (pickBox) pickBox.hidden = !two;
+      if (units.length) {
+        var t = offer2Totals();
+        if (price2El) price2El.textContent = money(t.total);
+        if (was2El) was2El.textContent = money(t.was);
+        if (save2El) save2El.innerHTML = '&middot; Save ' + money(t.was - t.total);
+        if (barPriceEl) barPriceEl.textContent = money(two ? t.total : unitPrice(units[0]));
+      }
+    }
+    offerEls.forEach(function (o) { o.addEventListener('change', refreshOffers); });
+    units.forEach(function (u) { u.addEventListener('change', refreshOffers); });
+    // the main color pills also drive Doppler 1 (and Doppler 2 follows unless changed)
+    form.querySelectorAll('input[name="variant-radio"]').forEach(function (r) {
+      r.addEventListener('change', function () { if (units[0]) { units[0].value = r.value; refreshOffers(); } });
+    });
+    if (units[1] && units[0]) {
+      // default the second unit to the other color so a pair shows both
+      for (var k = 0; k < units[1].options.length; k++) { if (units[1].options[k].value !== units[0].value) { units[1].selectedIndex = k; break; } }
+    }
+    refreshOffers();
+
     // add to cart (ajax) then open the drawer
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (errEl) errEl.hidden = true;
       addBtns.forEach(function (b) { if (b) b.disabled = true; });
+      var payload = (offerQty() === 2 && units.length === 2)
+        ? { items: [{ id: units[0].value, quantity: 1 }, { id: units[1].value, quantity: 1 }] }
+        : { id: idEl.value, quantity: parseInt(qtyEl.value, 10) || 1 };
       fetch('/cart/add.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ id: idEl.value, quantity: parseInt(qtyEl.value, 10) || 1 })
+        body: JSON.stringify(payload)
       }).then(function (r) {
         return r.json().then(function (d) { if (!r.ok) throw new Error(d.description || d.message || 'Could not add to cart'); return d; });
       }).then(function () { return getCart(); }).then(function (cart) {
