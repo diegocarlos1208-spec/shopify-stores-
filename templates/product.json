@@ -54,7 +54,7 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & refunds",
-            "content": "<p>Orders ship within 1–2 business days, and you'll get a tracking email as soon as yours is on its way. Not right for you? You have 30 days to request a refund.</p>"
+            "content": "<p>You'll get a tracking email as soon as your order is on its way. Not right for you? You have 30 days to request a refund.</p>"
           }
         }
       },
