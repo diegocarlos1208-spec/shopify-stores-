@@ -588,3 +588,7 @@ input,textarea,select{font-size:16px}
 .book.is-js .book__nav{display:flex}
 .guide__note{max-width:620px;margin:22px auto 0;text-align:center;font-size:.82rem;color:var(--ink-soft)}
 @media (max-width:560px){.guide{padding:36px 0 56px}.book{padding:18px 18px 22px}.book__page{min-height:0}.book__btn{padding:13px 18px;font-size:.85rem}}
+.guide__dl{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;background:var(--pink-soft);border-radius:var(--radius);padding:22px 26px}
+.guide__dl-text{flex:1 1 320px;font-size:.95rem;color:var(--burgundy-deep);line-height:1.55}
+.guide__dl-text strong{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+@media (max-width:560px){.guide__dl{padding:18px}.guide__dl .btn{width:100%}}
