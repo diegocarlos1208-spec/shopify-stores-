@@ -201,7 +201,7 @@
     function unitPrice(sel) { var o = sel.options[sel.selectedIndex]; return o ? parseInt(o.getAttribute('data-price'), 10) : 0; }
     function offer2Totals() {
       var a = units[0] ? unitPrice(units[0]) : 0, b = units[1] ? unitPrice(units[1]) : a;
-      var total = a + b - Math.floor(Math.min(a, b) / 2 + 0.5);
+      var total = a + b - Math.floor(Math.min(a, b) / 2);
       return { was: a + b, total: total };
     }
     function refreshOffers() {
