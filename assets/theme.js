@@ -46,14 +46,41 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function lineHTML(it) {
-    var img = it.image ? it.image + (it.image.indexOf('?') > -1 ? '&' : '?') + 'width=140' : '';
+    var img = it.image ? it.image + (it.image.indexOf('?') > -1 ? '&' : '?') + 'width=200' : '';
     var variant = (it.variant_title && it.variant_title !== 'Default Title') ? '<div class="cd-item__meta">' + esc(it.variant_title) + '</div>' : '';
+    var was = it.original_line_price > it.final_line_price ? '<s>' + money(it.original_line_price) + '</s>' : '';
     return '<div class="cd-item" data-key="' + esc(it.key) + '">' +
-      (img ? '<img class="cd-item__img" src="' + esc(img) + '" alt="" width="68" height="68">' : '<div class="cd-item__img"></div>') +
-      '<div><div class="cd-item__title">' + esc(it.product_title) + '</div>' + variant +
+      (img ? '<img class="cd-item__img" src="' + esc(img) + '" alt="" width="100" height="100">' : '<div class="cd-item__img"></div>') +
+      '<div class="cd-item__main"><div class="cd-item__title">' + esc(it.product_title) + '</div>' + variant +
+      '<div class="cd-item__price">' + money(it.final_line_price) + (was ? ' ' + was : '') + '</div>' +
       '<div class="cd-item__row"><div class="cd-qty"><button type="button" data-dec aria-label="Decrease">&minus;</button><span>' + it.quantity + '</span><button type="button" data-inc aria-label="Increase">+</button></div>' +
-      '<span class="cd-item__price">' + money(it.final_line_price) + '</span></div>' +
-      '<button type="button" class="cd-item__remove" data-remove>Remove</button></div></div>';
+      '<button type="button" class="cd-item__remove" data-remove aria-label="Remove ' + esc(it.product_title) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5M14 11v5"/></svg></button></div></div></div>';
+  }
+  // "2nd Doppler half price" card: shown while exactly one Echo Doppler is in the cart.
+  // The half price itself is an automatic discount in Shopify, so this card only adds the 2nd unit.
+  function renderUpsell(cart) {
+    var up = drawer && drawer.querySelector('[data-up]');
+    if (!up) return;
+    var pid = parseInt(up.getAttribute('data-up-product'), 10);
+    var have = 0, haveVariant = null, unit = 0;
+    cart.items.forEach(function (it) { if (it.product_id === pid) { have += it.quantity; haveVariant = it.variant_id; unit = it.price; } });
+    up.hidden = have !== 1;
+    if (have !== 1) return;
+    var sel = up.querySelector('[data-up-select]');
+    if (!up.hasAttribute('data-up-ready')) {
+      up.setAttribute('data-up-ready', '');
+      for (var n = 0; n < sel.options.length; n++) { if (parseInt(sel.options[n].value, 10) !== haveVariant) { sel.selectedIndex = n; break; } }
+    }
+    var set = function (q, t) { var e = up.querySelector(q); if (e) e.textContent = t; };
+    var second = function () { var o = sel.options[sel.selectedIndex]; var p2 = o ? parseInt(o.getAttribute('data-price'), 10) : unit; return p2 - Math.floor(Math.min(unit, p2) / 2); };
+    var refresh = function () {
+      var o = sel.options[sel.selectedIndex]; var p2 = o ? parseInt(o.getAttribute('data-price'), 10) : unit;
+      var s2 = second();
+      set('[data-up-second]', money(s2)); set('[data-up-second2]', money(s2)); set('[data-up-btn-price]', money(s2));
+      set('[data-up-one]', money(p2)); set('[data-up-total]', money(unit + s2)); set('[data-up-total2]', money(unit + s2)); set('[data-up-was]', money(unit + p2));
+    };
+    refresh();
+    if (!sel.hasAttribute('data-bound')) { sel.setAttribute('data-bound', ''); sel.addEventListener('change', refresh); }
   }
   function render(cart) {
     setCounts(cart.item_count);
@@ -62,12 +89,18 @@
       itemsEl.innerHTML = '';
       emptyEl.hidden = false;
       footEl.hidden = true;
+      var u0 = drawer.querySelector('[data-up]'); if (u0) u0.hidden = true;
       return;
     }
     emptyEl.hidden = true;
     footEl.hidden = false;
     itemsEl.innerHTML = cart.items.map(lineHTML).join('');
     if (subtotalEl) subtotalEl.textContent = money(cart.total_price);
+    var go = drawer.querySelector('[data-cd-go-price]'); if (go) go.textContent = money(cart.total_price);
+    var saved = (cart.original_total_price || cart.total_price) - cart.total_price;
+    var saveRow = drawer.querySelector('[data-cd-save]');
+    if (saveRow) { saveRow.hidden = saved <= 0; var sv = saveRow.querySelector('[data-cd-savings]'); if (sv) sv.textContent = '-' + money(saved); }
+    renderUpsell(cart);
   }
   function getCart() { return fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }); }
   function changeLine(key, qty) {
@@ -91,6 +124,14 @@
     });
     drawer.querySelectorAll('[data-cd-close]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') closeDrawer(); });
+    var upAdd = drawer.querySelector('[data-up-add]');
+    if (upAdd) upAdd.addEventListener('click', function () {
+      var sel = drawer.querySelector('[data-up-select]');
+      upAdd.disabled = true;
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: sel.value, quantity: 1 }) })
+        .then(function (r) { return r.json(); }).then(function () { return getCart(); }).then(render)
+        .then(function () { upAdd.disabled = false; }, function () { upAdd.disabled = false; });
+    });
     itemsEl.addEventListener('click', function (e) {
       var row = e.target.closest('.cd-item');
       if (!row) return;
