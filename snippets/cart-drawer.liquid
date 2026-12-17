@@ -22,15 +22,15 @@
             <span class="up__tot"><b data-up-total></b> <s data-up-was></s></span>
           </div>
           <div class="up__row">
-            {%- if up.featured_media != blank -%}{{ up.featured_media | image_url: width: 220 | image_tag: class: 'up__img', alt: '', loading: 'lazy', width: 110, height: 110 }}{%- endif -%}
+            <img class="up__img" data-up-img alt="" width="56" height="56" loading="lazy" src="">
             <div class="up__copy">
               <p class="up__h">Make it two? Get the 2nd for <b data-up-second></b></p>
-              <p class="up__p"><s data-up-one></s> &rarr; <b data-up-second2></b>. Two for <strong data-up-total2></strong>. One for you, one for a friend. Or one for home, one for the go.</p>
+              <p class="up__p"><s data-up-one></s> &rarr; <b data-up-second2></b>. Two for <strong data-up-total2></strong>. One for you, one for a friend.</p>
             </div>
           </div>
           <label class="up__sel"><span>2nd Doppler color</span>
             <select data-up-select aria-label="Color of the 2nd Doppler">
-              {%- for v in up.variants -%}{%- if v.available -%}<option value="{{ v.id }}" data-price="{{ v.price }}">{{ v.option1 }}</option>{%- endif -%}{%- endfor -%}
+              {%- for v in up.variants -%}{%- if v.available -%}<option value="{{ v.id }}" data-price="{{ v.price }}"{% if v.featured_media %} data-img="{{ v.featured_media | image_url: width: 160 }}"{% endif %}>{{ v.option1 }}</option>{%- endif -%}{%- endfor -%}
             </select>
           </label>
           <button type="button" class="btn btn--block up__add" data-up-add>Add 2nd Doppler &mdash; <span data-up-btn-price></span> &rarr;</button>
@@ -46,7 +46,6 @@
       <div class="cd__save" data-cd-save hidden><span>Bundle savings</span><strong data-cd-savings></strong></div>
       <div class="cd__sub"><span>Subtotal</span><strong data-cd-subtotal>{{ cart.total_price | money }}</strong></div>
       <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--block cd__go">Checkout &mdash; <span data-cd-go-price>{{ cart.total_price | money }}</span></button></form>
-      <p class="cd__note">Taxes calculated at checkout</p>
       <p class="cd__trust">{% render 'icon', name: 'lock' %} Secure &middot; 30-Day Refunds &middot; Ships Worldwide</p>
     </div>
   </aside>

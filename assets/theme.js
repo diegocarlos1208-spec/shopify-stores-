@@ -77,6 +77,7 @@
       var o = sel.options[sel.selectedIndex]; var p2 = o ? parseInt(o.getAttribute('data-price'), 10) : unit;
       var s2 = second();
       set('[data-up-second]', money(s2)); set('[data-up-second2]', money(s2)); set('[data-up-btn-price]', money(s2));
+      var im = up.querySelector('[data-up-img]'); var src = o && o.getAttribute('data-img'); if (im && src && im.getAttribute('src') !== src) im.setAttribute('src', src);
       set('[data-up-one]', money(p2)); set('[data-up-total]', money(unit + s2)); set('[data-up-total2]', money(unit + s2)); set('[data-up-was]', money(unit + p2));
     };
     refresh();
