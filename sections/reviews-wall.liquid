@@ -19,7 +19,7 @@
     {%- if count > 0 -%}
       <div class="rv-sum">
         {% render 'stars', rating: avg_round %}
-        <strong>{{ avg | round: 1 }}</strong><span>from {{ count }} review{% if count != 1 %}s{% endif %}</span>
+        <strong>{{ avg | round: 1 }}</strong>
       </div>
     {%- elsif request.design_mode -%}
       <p class="empty-hint">Add Review blocks to this section (name, text, stars, optional photo). Only add real customer reviews.</p>
