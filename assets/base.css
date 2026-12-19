@@ -660,9 +660,12 @@ input,textarea,select{font-size:16px}
 
 /* Star rating row under the description */
 .rtg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-.rs{position:relative;display:inline-block;line-height:0}
-.rs__fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap}
-.rs__fill .stars{display:inline-flex;flex-wrap:nowrap}
+.rs{display:inline-flex;gap:2px}
+.rs__s{position:relative;display:block;width:18px;height:18px}
+.rs__bg,.rs__fg{display:block;height:18px;line-height:0}
+.rs__bg{color:#e3cdd5}
+.rs__fg{position:absolute;left:0;top:0;overflow:hidden;color:#f0b429}
+.rs .icon{display:block;width:18px;height:18px;max-width:none}
 .rtg__num{font-size:1.05rem;font-weight:700;color:var(--ink)}
 .rtg__faces{display:inline-flex}
 .rtg__img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);margin-left:-10px}

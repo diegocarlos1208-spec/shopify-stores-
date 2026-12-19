@@ -66,11 +66,13 @@
 
       {%- if holder == false and s.show_rating and s.rating_value != blank and product_rating == blank -%}
         {%- assign rv = s.rating_value | plus: 0.0 -%}
-        {%- assign rv_pct = rv | times: 20 -%}
         <div class="rtg">
           <span class="rs" role="img" aria-label="{{ s.rating_value }} out of 5 stars">
-            <span class="rs__base">{% render 'stars', rating: 0 %}</span>
-            <span class="rs__fill" style="width:{{ rv_pct }}%">{% render 'stars', rating: 5 %}</span>
+            {%- for i in (1..5) -%}
+              {%- assign frac = rv | minus: forloop.index0 -%}
+              {%- if frac >= 1 -%}{%- assign fill = 100 -%}{%- elsif frac <= 0 -%}{%- assign fill = 0 -%}{%- else -%}{%- comment -%}the star shape spans 3.5 to 20.5 of its 24px box, so map the fraction onto that{%- endcomment -%}{%- assign fill = frac | times: 70.83 | plus: 14.58 | round: 1 -%}{%- endif -%}
+              <span class="rs__s"><span class="rs__bg">{% render 'icon', name: 'star' %}</span><span class="rs__fg" style="width:{{ fill }}%">{% render 'icon', name: 'star' %}</span></span>
+            {%- endfor -%}
           </span>
           <strong class="rtg__num">{{ s.rating_value }}</strong>
           {%- assign any_photo = false -%}
