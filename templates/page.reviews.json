@@ -1,8 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "wall": {
       "type": "reviews-wall",
       "blocks": {
+        "review_wJNkLr": {
+          "type": "review",
+          "settings": {
+            "name": "Lana D",
+            "rating": 5,
+            "text": "After experiencing a miscarriage, it’s been really hard to trust that everything will be okay with this pregnancy. Every small symptom or lack of one would send me spiraling with anxiety. Having the WellnessBaby Doppler has been so helpful. Hearing my baby’s heartbeat helps me stay grounded and feel hopeful. It’s like a little lifeline that I can rely on when those old fears creep in. This doppler has given me back some of the peace I lost after my previous experience.",
+            "photo": "shopify://shop_images/QqwTxuHKYS.jpg",
+            "verified": false
+          }
+        },
         "review_kbMEHH": {
           "type": "review",
           "settings": {
@@ -65,6 +84,7 @@
         }
       },
       "block_order": [
+        "review_wJNkLr",
         "review_kbMEHH",
         "review_kn9wEi",
         "review_LV66C8",
@@ -83,6 +103,7 @@
       "settings": {
         "style": "burgundy",
         "heading": "Ready for your own moment?",
+        "text": "",
         "button_label": "Feel closer today",
         "note": "Free worldwide shipping · Easy 30-day refunds"
       }
