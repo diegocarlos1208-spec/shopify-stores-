@@ -354,11 +354,11 @@
           var c = it.offsetLeft - track.offsetLeft + it.offsetWidth / 2, d = Math.abs(c - center);
           if (d < bd) { bd = d; best = i; }
         });
-        if (track.scrollLeft < 4) best = 0;
+        if (track.scrollLeft < 12) best = 0;
         if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
         cur = best;
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
-        if (prev) prev.disabled = track.scrollLeft < 4;
+        if (prev) prev.disabled = track.scrollLeft < 12;
         if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
       }
       if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
