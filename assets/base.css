@@ -653,3 +653,7 @@ input,textarea,select{font-size:16px}
 .inc__list i{font-style:normal;color:var(--ink-soft);font-size:.82rem}
 .inc__free{flex:0 0 auto;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--burgundy);background:var(--pink-soft);padding:3px 9px;border-radius:999px}
 .inc__note{margin:12px 0 0;font-size:.8rem;color:var(--ink-soft)}
+.inc--link{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.inc--link:hover,.inc--link:focus-visible{border-color:var(--burgundy);box-shadow:0 4px 14px rgba(123,18,55,.12);outline:none}
+.inc__see{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:.85rem;font-weight:600;color:var(--burgundy)}
+.inc__see svg{width:16px;height:16px}

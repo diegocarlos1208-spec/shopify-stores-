@@ -156,7 +156,14 @@
           </fieldset>
         {%- endunless -%}
 
-        <div class="inc">
+        {%- assign gifts_id = '' -%}
+        {%- if holder == false -%}
+          {%- for media in product.media -%}
+            {%- assign msrc = media.preview_image.src | downcase -%}
+            {%- if msrc contains 'free_gifts' -%}{%- assign gifts_id = media.id -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        <div class="inc{% if gifts_id != blank %} inc--link{% endif %}"{% if gifts_id != blank %} data-show-media="{{ gifts_id }}" role="button" tabindex="0" aria-label="See everything you get, free gifts included"{% endif %}>
           <p class="inc__h">Everything you get</p>
           <ul class="inc__list">
             <li>{% render 'icon', name: 'check' %}<span><strong>Softbeat Echo Doppler</strong> with 3.0 MHz probe</span></li>
@@ -166,6 +173,7 @@
             <li>{% render 'icon', name: 'check' %}<span><strong>Overcoming Pregnancy Anxiety</strong> <i>guided workbook</i></span><b class="inc__free">Free</b></li>
           </ul>
           <p class="inc__note">Both guides are sent to your email the moment you order, so you can start reading right away.</p>
+          {%- if gifts_id != blank -%}<p class="inc__see">See your free gifts {% render 'icon', name: 'arrow' %}</p>{%- endif -%}
         </div>
 
         <div class="pf__row">

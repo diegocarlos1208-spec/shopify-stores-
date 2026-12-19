@@ -180,6 +180,26 @@
     root.querySelectorAll('[data-thumb]').forEach(function (t) {
       t.addEventListener('click', function () { showMedia(t.getAttribute('data-thumb')); });
     });
+    // "Everything you get" box jumps to the free-gifts photo
+    var incBox = root.querySelector('[data-show-media]');
+    if (incBox) {
+      var goGifts = function () {
+        showMedia(incBox.getAttribute('data-show-media'));
+        var g = root.querySelector('[data-gallery]');
+        if (g) {
+          var top = g.getBoundingClientRect().top;
+          if (top < 0 || top > window.innerHeight * 0.4) {
+            var header = document.querySelector('.hdr');
+            var off = (header ? header.offsetHeight : 0) + 8;
+            window.scrollTo({ top: window.pageYOffset + top - off, behavior: 'smooth' });
+          }
+        }
+      };
+      incBox.addEventListener('click', goGifts);
+      incBox.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goGifts(); }
+      });
+    }
 
     if (!form) return;
     if (root.hasAttribute('data-holder')) {
