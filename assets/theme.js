@@ -336,6 +336,7 @@
       var next = car.querySelector('[data-vids-next]');
       if (!track || items.length < 2) return;
       var dots = [];
+      var cur = 0;
       items.forEach(function (it, i) {
         var d = document.createElement('button');
         d.type = 'button'; d.className = 'vids__dot'; d.setAttribute('aria-label', 'Go to video ' + (i + 1));
@@ -355,6 +356,7 @@
         });
         if (track.scrollLeft < 4) best = 0;
         if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
+        cur = best;
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
         if (prev) prev.disabled = track.scrollLeft < 4;
         if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
@@ -364,6 +366,33 @@
       track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
       window.addEventListener('resize', update);
       update();
+
+      // autoplay: slide to the next video every few seconds, loop at the end
+      function goTo(i) {
+        var it = items[i];
+        var pad = window.matchMedia('(max-width: 980px)').matches ? (track.clientWidth - it.offsetWidth) / 2 : 0;
+        track.scrollTo({ left: it.offsetLeft - track.offsetLeft - pad, behavior: 'smooth' });
+      }
+      var pausedUntil = 0, hovering = false, inView = true;
+      function hold(ms) { pausedUntil = Date.now() + ms; }
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+        car.addEventListener(ev, function () { hold(7000); }, { passive: true });
+      });
+      car.addEventListener('mouseenter', function () { hovering = true; });
+      car.addEventListener('mouseleave', function () { hovering = false; hold(2000); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(car);
+      }
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      setInterval(function () {
+        if (reduce.matches || !inView || hovering || document.hidden || Date.now() < pausedUntil) return;
+        if (!car.classList.contains('is-scrollable')) return;
+        for (var k = 0; k < items.length; k++) {
+          var v = items[k].querySelector('video');
+          if (v && !v.paused && !v.ended) return;   // someone is watching a video
+        }
+        goTo(cur + 1 >= items.length ? 0 : cur + 1);
+      }, 3500);
     });
   }
 
