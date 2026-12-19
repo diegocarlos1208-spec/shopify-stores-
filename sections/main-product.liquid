@@ -67,6 +67,15 @@
       {%- if holder == false and s.show_rating and s.rating_value != blank and product_rating == blank -%}
         {%- assign rv = s.rating_value | plus: 0.0 -%}
         <div class="rtg">
+          <span class="rtg__rain" aria-hidden="true">
+            {%- assign drop_x = '4,13,22,31,40,49,58,66,74,82,90,96,36,70' | split: ',' -%}
+            {%- assign drop_d = '0,1.3,0.5,2.1,0.9,1.7,0.2,2.4,1.1,0.7,1.9,0.4,2.7,1.5' | split: ',' -%}
+            {%- assign drop_t = '3.6,4.4,3.9,4.8,3.4,4.2,5.0,3.8,4.6,3.5,4.1,4.9,4.0,3.7' | split: ',' -%}
+            {%- assign drop_s = '7,10,6,9,8,6,10,7,9,6,8,10,6,8' | split: ',' -%}
+            {%- for n in (0..13) -%}
+              <i class="rtg__drop" style="left:{{ drop_x[n] }}%;width:{{ drop_s[n] }}px;height:{{ drop_s[n] }}px;animation-delay:-{{ drop_d[n] }}s;animation-duration:{{ drop_t[n] }}s">{% render 'icon', name: 'star' %}</i>
+            {%- endfor -%}
+          </span>
           <span class="rs" role="img" aria-label="{{ s.rating_value }} out of 5 stars">
             {%- for i in (1..5) -%}
               {%- assign frac = rv | minus: forloop.index0 -%}
