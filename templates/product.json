@@ -56,6 +56,30 @@
             "title": "Shipping & refunds",
             "content": "<p>You'll get a tracking email as soon as your order is on its way. Not right for you? You have 30 days to request a refund.</p>"
           }
+        },
+        "mq1": {
+          "type": "mom_quote",
+          "settings": {
+            "name": "Jessica F.",
+            "text": "I can hear baby's heartbeat every day and I know it's alive and it's okay so I can enjoy my pregnancy. Minimal anxiety now. Feeling pretty decent!",
+            "photo": "shopify://shop_images/rev_1.jpg"
+          }
+        },
+        "mq2": {
+          "type": "mom_quote",
+          "settings": {
+            "name": "Angelina D.",
+            "text": "I was worried this might actually make my anxiety worse, but it’s been the opposite. I don’t use it obsessively — just when I need reassurance between appointments. It actually helps me relax",
+            "photo": "shopify://shop_images/rev_2.jpg"
+          }
+        },
+        "mq3": {
+          "type": "mom_quote",
+          "settings": {
+            "name": "Emily H.",
+            "text": "I worry a lot and this is my first baby. I worry less now, I use it ten minutes before bed. Wasn't hard to learn. I found the heartbeat on the second try",
+            "photo": "shopify://shop_images/rev_4.jpg"
+          }
         }
       },
       "block_order": [
@@ -65,7 +89,10 @@
         "b3",
         "b4",
         "b7",
-        "b9"
+        "b9",
+        "mq1",
+        "mq2",
+        "mq3"
       ],
       "settings": {
         "badge": "",

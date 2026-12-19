@@ -319,7 +319,7 @@
     if (bar && mainBtn && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         var e = entries[0];
-        var show = !e.isIntersecting && e.boundingClientRect.top < 0;
+        var show = !e.isIntersecting;
         bar.classList.toggle('is-visible', show);
         bar.setAttribute('aria-hidden', show ? 'false' : 'true');
       }).observe(mainBtn);
