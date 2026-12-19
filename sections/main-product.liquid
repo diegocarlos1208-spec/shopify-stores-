@@ -64,6 +64,27 @@
       {%- if s.headline != blank -%}<p class="pdp__headline">{{ s.headline }}</p>{%- endif -%}
       {%- if s.subline != blank -%}<p class="pdp__sub">{{ s.subline }}</p>{%- endif -%}
 
+      {%- if holder == false and s.show_rating and s.rating_value != blank and product_rating == blank -%}
+        {%- assign rv = s.rating_value | plus: 0.0 -%}
+        {%- assign rv_pct = rv | times: 20 -%}
+        <div class="rtg">
+          <span class="rs" role="img" aria-label="{{ s.rating_value }} out of 5 stars">
+            <span class="rs__base">{% render 'stars', rating: 0 %}</span>
+            <span class="rs__fill" style="width:{{ rv_pct }}%">{% render 'stars', rating: 5 %}</span>
+          </span>
+          <strong class="rtg__num">{{ s.rating_value }}</strong>
+          {%- assign any_photo = false -%}
+          <span class="rtg__faces">
+            {%- for n in (1..5) -%}
+              {%- capture pid -%}rating_photo_{{ n }}{%- endcapture -%}
+              {%- assign ph = s[pid] -%}
+              {%- if ph != blank -%}{{ ph | image_url: width: 100 | image_tag: class: 'rtg__img', alt: '', loading: 'eager', width: 34, height: 34 }}{%- endif -%}
+            {%- endfor -%}
+          </span>
+          {%- if s.rating_label != blank -%}<span class="rtg__label">{{ s.rating_label }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+
       {%- if holder -%}
         <div class="price price--lg">
           <span class="price__now">{{ settings.holder_price }}</span>
@@ -223,27 +244,6 @@
         </ul>
       {%- endif -%}
 
-      {%- assign mq_blocks = section.blocks | where: 'type', 'mom_quote' -%}
-      {%- if mq_blocks.size > 0 -%}
-        <div class="mq">
-          <p class="mq__h">What moms say</p>
-          <div class="mq__list">
-            {%- for block in mq_blocks -%}
-              <figure class="mq__item" {{ block.shopify_attributes }}>
-                {%- if block.settings.photo != blank -%}
-                  {{ block.settings.photo | image_url: width: 120 | image_tag: class: 'mq__img', alt: block.settings.name, loading: 'lazy', width: 44, height: 44 }}
-                {%- endif -%}
-                <div class="mq__txt">
-                  {% render 'stars', rating: 5 %}
-                  <blockquote>{{ block.settings.text }}</blockquote>
-                  <figcaption>{{ block.settings.name }}</figcaption>
-                </div>
-              </figure>
-            {%- endfor -%}
-          </div>
-        </div>
-      {%- endif -%}
-
       <div class="acc">
         {%- for block in section.blocks -%}
           {%- if block.type == 'accordion' or block.type == 'description' -%}
@@ -290,7 +290,16 @@
     { "type": "checkbox", "id": "show_bonus", "label": "Show the free-gifts image under the button", "default": false },
     { "type": "image_picker", "id": "bonus_image", "label": "Free-gifts image", "info": "Leave empty to use the built-in image." },
     { "type": "text", "id": "bonus_alt", "label": "Free-gifts image description", "default": "Order today and get 4 free gifts: sound enhancing gel, 4 batteries, The Complete Doppler Guide and Overcoming Pregnancy Anxiety" },
-    { "type": "checkbox", "id": "show_payments", "label": "Show payment methods", "default": true }
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment methods", "default": true },
+    { "type": "header", "content": "Star rating under the description" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show the rating row", "default": true },
+    { "type": "text", "id": "rating_value", "label": "Rating (0 to 5)", "default": "4.7", "info": "Typed in by hand, so update it yourself as it changes." },
+    { "type": "text", "id": "rating_label", "label": "Text after the photos (optional)" },
+    { "type": "image_picker", "id": "rating_photo_1", "label": "Photo 1" },
+    { "type": "image_picker", "id": "rating_photo_2", "label": "Photo 2" },
+    { "type": "image_picker", "id": "rating_photo_3", "label": "Photo 3" },
+    { "type": "image_picker", "id": "rating_photo_4", "label": "Photo 4" },
+    { "type": "image_picker", "id": "rating_photo_5", "label": "Photo 5" }
   ],
   "blocks": [
     {
@@ -304,16 +313,6 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Title" },
         { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Content.</p>" }
-      ]
-    },
-    {
-      "type": "mom_quote",
-      "name": "Mom quote (under the button)",
-      "limit": 3,
-      "settings": [
-        { "type": "text", "id": "name", "label": "Name", "default": "First name L." },
-        { "type": "textarea", "id": "text", "label": "Quote" },
-        { "type": "image_picker", "id": "photo", "label": "Photo (optional)" }
       ]
     },
     {
