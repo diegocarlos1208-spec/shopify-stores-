@@ -573,17 +573,30 @@ input,textarea,select{font-size:16px}
 .vids{padding:56px 0 8px}
 .vids__head{max-width:640px;margin:0 auto 26px;text-align:center}
 .vids__head h2{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;color:var(--burgundy-deep);text-wrap:balance;margin-bottom:8px}
-.vids__row{display:flex;justify-content:center;gap:32px;max-width:1180px;margin:0 auto}
-.vids__item{min-width:0;flex:0 1 258px}
+.vids__car{position:relative;max-width:1180px;margin:0 auto}
+.vids__row{display:flex;justify-content:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:max-content;max-width:100%;margin:0 auto;padding:6px 4px 16px}
+.vids__row::-webkit-scrollbar{display:none}
+.vids__item{min-width:0;flex:0 0 258px;scroll-snap-align:start}
 .vids__frame{position:relative;aspect-ratio:9/16;border-radius:var(--radius-sm);overflow:hidden;background:var(--black);box-shadow:var(--shadow)}
 .vids__frame video,.vids__frame .vids__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vids__item figcaption{margin-top:8px;font-size:.85rem;color:var(--ink-soft);text-align:center}
+.vids__nav{position:absolute;top:42%;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--burgundy);box-shadow:0 6px 18px -8px rgba(77,10,34,.45);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vids__nav .icon{width:20px;height:20px}
+.vids__nav--prev{left:-8px}.vids__nav--prev .icon{transform:rotate(180deg)}
+.vids__nav--next{right:-8px}
+.vids__nav:hover{background:var(--pink-soft)}
+.vids__nav[disabled]{opacity:.35;cursor:default}
+.vids__car:not(.is-scrollable) .vids__nav,.vids__car:not(.is-scrollable) .vids__dots{display:none}
+.vids__dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.vids__dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#e3cdd5;transition:width .2s,background .2s}
+.vids__dot.is-on{width:22px;border-radius:999px;background:var(--burgundy)}
 @media (max-width:980px){
-  .vids__row{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .vids__row::-webkit-scrollbar{display:none}
+  .vids__row{width:auto;max-width:none;margin:0 -20px;padding:4px 20px 14px;gap:12px}
   .vids__item{flex:0 0 58%;max-width:260px;scroll-snap-align:center}
+  .vids__nav{display:none}
 }
-@media (max-width:560px){.vids{padding:40px 0 4px}.vids__item{flex-basis:64%}}
+@media (max-width:560px){.vids{padding:40px 0 4px}.vids__item{flex-basis:68%}}
+@media (prefers-reduced-motion:reduce){.vids__row{scroll-behavior:auto}}
 
 /* Guide book (page.anxiety-guide) */
 .guide{padding:56px 0 72px}

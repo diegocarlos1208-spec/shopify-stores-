@@ -326,7 +326,48 @@
     }
   }
 
-  function init() { initNav(); initDrawer(); initProduct(); }
+  // video carousel: arrows on desktop, dots everywhere
+  function initVids() {
+    document.querySelectorAll('[data-vids]').forEach(function (car) {
+      var track = car.querySelector('[data-vids-track]');
+      var items = track ? track.querySelectorAll('.vids__item') : [];
+      var dotsBox = car.querySelector('[data-vids-dots]');
+      var prev = car.querySelector('[data-vids-prev]');
+      var next = car.querySelector('[data-vids-next]');
+      if (!track || items.length < 2) return;
+      var dots = [];
+      items.forEach(function (it, i) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'vids__dot'; d.setAttribute('aria-label', 'Go to video ' + (i + 1));
+        d.addEventListener('click', function () { var pad = window.matchMedia('(max-width: 980px)').matches ? (track.clientWidth - it.offsetWidth) / 2 : 0; track.scrollTo({ left: it.offsetLeft - track.offsetLeft - pad, behavior: 'smooth' }); });
+        if (dotsBox) dotsBox.appendChild(d);
+        dots.push(d);
+      });
+      if (dotsBox) dotsBox.removeAttribute('aria-hidden');
+      function step() { return items[0].offsetWidth + 22; }
+      function update() {
+        var scrollable = track.scrollWidth > track.clientWidth + 4;
+        car.classList.toggle('is-scrollable', scrollable);
+        var center = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        items.forEach(function (it, i) {
+          var c = it.offsetLeft - track.offsetLeft + it.offsetWidth / 2, d = Math.abs(c - center);
+          if (d < bd) { bd = d; best = i; }
+        });
+        if (track.scrollLeft < 4) best = 0;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+        if (prev) prev.disabled = track.scrollLeft < 4;
+        if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      }
+      if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
+      if (next) next.addEventListener('click', function () { track.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+
+  function init() { initNav(); initDrawer(); initProduct(); initVids(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   // video row: only one video plays at a time

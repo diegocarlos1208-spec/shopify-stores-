@@ -6,7 +6,10 @@
       {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
       {%- if s.intro != blank -%}<p class="lead center">{{ s.intro }}</p>{%- endif -%}
     </div>
-    <div class="vids__row">
+    <div class="vids__car" data-vids>
+      <button type="button" class="vids__nav vids__nav--prev" data-vids-prev aria-label="Previous video">{% render 'icon', name: 'arrow' %}</button>
+      <button type="button" class="vids__nav vids__nav--next" data-vids-next aria-label="Next video">{% render 'icon', name: 'arrow' %}</button>
+    <div class="vids__row" data-vids-track>
       {%- for block in section.blocks -%}
         {%- if block.settings.video != blank -%}
           <figure class="vids__item" {{ block.shopify_attributes }}>
@@ -17,6 +20,8 @@
           </figure>
         {%- endif -%}
       {%- endfor -%}
+    </div>
+    <div class="vids__dots" data-vids-dots aria-hidden="true"></div>
     </div>
   </div>
 </section>
