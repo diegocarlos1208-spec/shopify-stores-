@@ -12,6 +12,16 @@
     "wall": {
       "type": "reviews-wall",
       "blocks": {
+        "review_CBTQ4x": {
+          "type": "review",
+          "settings": {
+            "name": "Sophia M.",
+            "rating": 5,
+            "text": "Now we can hear my grandbaby here at home. It has given my daughter a peace of mind, knowing she can hear her little ones heart beat anytime!!",
+            "photo": "shopify://shop_images/rNkEykBIh_mid.jpg",
+            "verified": false
+          }
+        },
         "review_mjYGFz": {
           "type": "review",
           "settings": {
@@ -94,6 +104,7 @@
         }
       },
       "block_order": [
+        "review_CBTQ4x",
         "review_mjYGFz",
         "review_wJNkLr",
         "review_kbMEHH",
