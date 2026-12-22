@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "c1": {
+          "type": "info",
+          "settings": {
+            "icon": "clock",
+            "title": "Replies within 1 working day",
+            "text": "Monday to Friday. Messages sent over the weekend are answered on Monday."
+          }
+        },
+        "c2": {
+          "type": "info",
+          "settings": {
+            "icon": "box",
+            "title": "Chasing an order?",
+            "text": "You’ll get a tracking email as soon as your order is on its way. Can’t find it? Check your spam folder, or send us your order number."
+          }
+        },
+        "c3": {
+          "type": "info",
+          "settings": {
+            "icon": "return",
+            "title": "Not right for you?",
+            "text": "You have 30 days to request a refund. Choose “Returns & refunds” and include your order number."
+          }
+        },
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>You'll get a tracking email as soon as your order is on its way. Send us your order number if you'd like us to check on it.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "How do I use my monitor?",
+            "answer": "<p>Apply ultrasound gel to your lower belly, long-press the power button, then move the probe slowly until you hear a steady rhythm.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I can't find anything the first time?",
+            "answer": "<p>That's very common and doesn't mean anything is wrong. Try again later, move the probe slowly, stay relaxed, and check in with your provider if you're ever worried.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "eyebrow": "Contact & support",
+        "heading": "We’re here to help",
+        "intro": "Question about your order, your monitor or a refund? Send us a message and we’ll get back to you within one working day.",
+        "faq_heading": "Common questions"
+      }
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy 30-day refunds",
+            "text": "No stress, no fuss"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free worldwide shipping",
+            "text": "On every order"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure payments",
+            "text": "Encrypted checkout"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "contact",
+    "trust"
+  ]
+}

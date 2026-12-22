@@ -1,0 +1,107 @@
+{%- assign s = section.settings -%}
+<section class="sec sec--tint ct">
+  <div class="wrap">
+    <div class="ct__head">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="h1">{{ s.heading | default: page.title }}</h1>
+      {%- if s.intro != blank -%}<p class="lead">{{ s.intro }}</p>{%- endif -%}
+    </div>
+
+    <div class="ct__grid">
+      <div class="ct__card">
+        {%- form 'contact', id: 'ContactForm', class: 'ct__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="note note--ok" role="status">Thank you. Your message is in and we’ll reply by email.</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="note note--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <div class="ct__row">
+              <div>
+                <label for="ContactName">Name</label>
+                <input class="fld" id="ContactName" type="text" name="contact[name]" placeholder="Your name" autocomplete="name" value="{{ form.name }}">
+              </div>
+              <div>
+                <label for="ContactEmail">Email</label>
+                <input class="fld" id="ContactEmail" type="email" name="contact[email]" placeholder="you@example.com" autocomplete="email" required value="{{ form.email }}">
+              </div>
+            </div>
+            <label for="ContactTopic">What’s it about?</label>
+            <select class="fld ct__select" id="ContactTopic" name="contact[topic]">
+              <option>Order support</option>
+              <option>Product question</option>
+              <option>Returns &amp; refunds</option>
+              <option>Wholesale or press</option>
+              <option>Something else</option>
+            </select>
+            <label for="ContactMessage">Message</label>
+            <textarea class="fld" id="ContactMessage" name="contact[body]" rows="6" placeholder="Tell us how we can help..." required>{{ form.body }}</textarea>
+            <button type="submit" class="btn btn--block">Send message</button>
+            <p class="ct__small">We only use your email to answer this message.</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <div class="ct__side">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'info' -%}
+            <div class="ct__info" {{ block.shopify_attributes }}>
+              <span class="ct__ic">{% render 'icon', name: block.settings.icon %}</span>
+              <div>
+                <strong>{{ block.settings.title }}</strong>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign qa = section.blocks | where: 'type', 'qa' -%}
+        {%- if qa.size > 0 -%}
+          <h2 class="ct__faqh">{{ s.faq_heading }}</h2>
+          <div class="faq ct__faq">
+            {%- for block in qa -%}
+              <details class="faq__item" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question }}</summary>
+                <div class="rte">{{ block.settings.answer }}</div>
+              </details>
+            {%- endfor -%}
+          </div>
+          <p class="ct__all"><a href="{{ routes.root_url }}pages/faqs">See all FAQs</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Contact & support" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "We’re here to help" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "faq_heading", "label": "Questions heading", "default": "Common questions" }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Help card",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "clock", "options": [
+          { "value": "clock", "label": "Clock" }, { "value": "box", "label": "Parcel" }, { "value": "return", "label": "Return" },
+          { "value": "chat", "label": "Chat" }, { "value": "heart", "label": "Heart" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact" }]
+}
+{% endschema %}

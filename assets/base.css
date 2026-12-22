@@ -699,3 +699,30 @@ input,textarea,select{font-size:16px}
 .rtg__drop .icon{display:block;width:100%;height:100%}
 @keyframes rtgfall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}82%{opacity:.95}100%{transform:translateY(64px) rotate(160deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rs__fg,.rtg__drop{animation:none}.rtg__drop{opacity:.6}}
+
+/* Contact page */
+.ct{padding-top:64px}
+.ct__head{max-width:640px;margin-bottom:34px}
+.ct__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;align-items:start}
+.ct__card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.ct__row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ct__form label{display:block;font-size:.85rem;font-weight:600;margin:6px 0 6px;color:var(--black)}
+.ct__form .fld{background:var(--bg);font-size:1rem}
+.ct__form .fld:focus-visible{outline:2px solid var(--burgundy);outline-offset:1px}
+.ct__form textarea{resize:vertical}
+.ct__form .btn{margin-top:6px}
+.ct__select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b1237' stroke-width='2'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.ct__small{margin-top:12px;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+.ct__side{display:grid;gap:14px}
+.ct__info{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:20px}
+.ct__info strong{display:block;color:var(--black)}
+.ct__info p{font-size:.92rem;color:var(--ink-soft)}
+.ct__ic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--pink-soft);color:var(--burgundy);display:flex;align-items:center;justify-content:center}
+.ct__ic .icon{width:20px;height:20px}
+.ct__faqh{font-size:1.35rem;margin:14px 0 0}
+.ct__faq{margin-top:0}
+.ct__all{font-size:.9rem}
+.ct__all a{color:var(--burgundy);font-weight:600;text-decoration:underline}
+@media (max-width:860px){.ct__grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.ct{padding-top:40px}.ct__card{padding:20px}}
+@media (max-width:520px){.ct__row{grid-template-columns:minmax(0,1fr)}}
