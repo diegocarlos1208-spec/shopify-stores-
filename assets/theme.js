@@ -5,7 +5,7 @@
 
   function money(cents) {
     var fmt = (window.Shopify && Shopify.currency && Shopify.currency.active) || 'USD';
-    try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: fmt }).format(cents / 100); }
+    try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: fmt, currencyDisplay: 'narrowSymbol' }).format(cents / 100); }
     catch (e) { return '$' + (cents / 100).toFixed(2); }
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -83,7 +83,19 @@
     refresh();
     if (!sel.hasAttribute('data-bound')) { sel.setAttribute('data-bound', ''); sel.addEventListener('change', refresh); }
   }
+  // The free gifts are shown whenever an Echo Doppler is in the cart.
+  function renderGifts(cart) {
+    var box = drawer && drawer.querySelector('[data-gifts]');
+    if (!box) return;
+    var pid = parseInt(box.getAttribute('data-gifts-product'), 10);
+    box.hidden = !cart.items.some(function (it) { return it.product_id === pid; });
+    var value = box.querySelector('[data-gifts-value]');
+    var rate = parseFloat((window.Shopify && Shopify.currency && Shopify.currency.rate) || '1') || 1;
+    // gel 9.99 + batteries 4.99 + guide 19.99 + workbook 29.99 (USD), as shown on the free-gifts photo
+    if (value) value.textContent = 'Worth ' + money(Math.round(65 * rate) * 100).replace(/[.,]00(?!\d)/, '');
+  }
   function render(cart) {
+    renderGifts(cart);
     setCounts(cart.item_count);
     if (!itemsEl) return;
     if (cart.item_count === 0) {

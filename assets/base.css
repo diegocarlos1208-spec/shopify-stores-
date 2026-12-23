@@ -726,3 +726,16 @@ input,textarea,select{font-size:16px}
 @media (max-width:860px){.ct__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.ct{padding-top:40px}.ct__card{padding:20px}}
 @media (max-width:520px){.ct__row{grid-template-columns:minmax(0,1fr)}}
+
+/* cart: free gifts */
+.gifts{margin:12px 0 0;border:1.5px dashed var(--pink);border-radius:14px;background:#fff;padding:10px 12px}
+.gifts[hidden]{display:none}
+.gifts__h{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:.85rem;color:var(--burgundy-deep)}
+.gifts__h span{color:var(--ink-soft);white-space:nowrap}
+.gifts__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.gifts__list li{display:flex;gap:5px;align-items:flex-start;font-size:.74rem;line-height:1.35;color:var(--ink-soft)}
+.gifts__list .icon{flex:0 0 13px;width:13px;height:13px;margin-top:1px;color:var(--burgundy)}
+
+/* home hero: product photo on phones */
+.hero__shot{display:none}
+@media (max-width:700px){.hero__shot{display:block;margin:0 0 18px}.hero__shot img{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 30%;border-radius:14px}.hero__card h1{font-size:clamp(1.6rem,7vw,2rem)}}

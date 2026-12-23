@@ -13,6 +13,18 @@
     <div class="cd__scroll">
       <div class="cd__body" data-cd-items></div>
 
+      {%- if up != blank -%}
+      <section class="gifts" data-gifts data-gifts-product="{{ up.id }}" hidden>
+        <p class="gifts__h"><strong>4 free gifts included</strong><span data-gifts-value></span></p>
+        <ul class="gifts__list">
+          <li>{% render 'icon', name: 'check' %}Sound enhancing gel</li>
+          <li>{% render 'icon', name: 'check' %}4 AA batteries</li>
+          <li>{% render 'icon', name: 'check' %}Complete Doppler Guide</li>
+          <li>{% render 'icon', name: 'check' %}Pregnancy Anxiety workbook</li>
+        </ul>
+      </section>
+      {%- endif -%}
+
       {%- if up != blank and up.available -%}
       <section class="up" data-up data-up-product="{{ up.id }}" hidden>
         <p class="up__label"><span>2nd Doppler half price</span></p>

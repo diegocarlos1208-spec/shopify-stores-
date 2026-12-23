@@ -7,6 +7,10 @@
   </div>
   <div class="wrap hero__wrap">
     <div class="hero__card">
+      {%- assign shot = settings.featured_product | default: all_products['baby-heart-monitor'] -%}
+      {%- if shot.featured_media != blank -%}
+        <a class="hero__shot" href="{{ cta_url }}">{{ shot.featured_media | image_url: width: 800 | image_tag: loading: 'eager', widths: '400, 600, 800', sizes: '(max-width: 700px) 90vw, 1px', alt: shot.title }}</a>
+      {%- endif -%}
       {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       <h1>{{ s.heading }}</h1>
       {%- if s.text != blank -%}<p class="hero__text">{{ s.text }}</p>{%- endif -%}
