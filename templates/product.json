@@ -36,11 +36,17 @@
             "text": "No app or phone needed. Just switch it on."
           }
         },
+        "b_weeks": {
+          "type": "highlight",
+          "settings": {
+            "text": "Best from about 12 weeks. Earlier than that, it can be hard to find."
+          }
+        },
         "b4": {
           "type": "accordion",
           "settings": {
-            "title": "What's included?",
-            "content": "<ul><li>Hand-held baby heartbeat monitor with 3.0 MHz probe</li><li>User manual</li></ul><p><strong>Plus 4 free gifts when you order:</strong></p><ul><li>Sound enhancing gel</li><li>4 batteries</li><li>The Complete Doppler Guide</li><li>Overcoming Pregnancy Anxiety, a guided workbook</li></ul>"
+            "title": "Everything for your first listen",
+            "content": "<ul><li>Hand-held baby heartbeat monitor with 3.0 MHz probe</li><li>User manual</li></ul><p><strong>Plus 4 free gifts when you order:</strong></p><ul><li>Sound enhancing gel</li><li>4 batteries</li><li>The Complete Doppler Guide: how to find the heartbeat, step by step</li><li>Overcoming Pregnancy Anxiety: a workbook for the long weeks between visits</li></ul>"
           }
         },
         "b7": {
@@ -63,6 +69,7 @@
         "b1",
         "b2",
         "b3",
+        "b_weeks",
         "b4",
         "b7",
         "b9"
@@ -70,7 +77,7 @@
       "settings": {
         "badge": "",
         "headline": "Feel closer, between every appointment",
-        "subline": "Hear the moments you've been waiting for, from the comfort of home.",
+        "subline": "A handheld baby heartbeat monitor for the weeks between appointments, with everything you need for your first listen.",
         "button_label": "Add to cart",
         "delivery_note": "",
         "trust_line": "Free worldwide shipping · Secure payments · Easy 30-day refunds",
@@ -256,7 +263,7 @@
         "background": "pink",
         "eyebrow": "The gift she'll remember",
         "heading": "Give her a moment she'll never forget.",
-        "text": "<p>Baby showers, birthdays, or just because. A thoughtful gift for any mom-to-be who wants to feel more connected to her little one.</p>",
+        "text": "<p>Baby showers, birthdays, or just because. A thoughtful gift for any mom-to-be who wants to feel more connected to her little one.</p><p>Best for moms who are 12 weeks or more.</p>",
         "button_label": "Give the gift"
       }
     },
@@ -385,7 +392,14 @@
           "type": "qa",
           "settings": {
             "question": "Will I actually be able to hear my baby's heartbeat?",
-            "answer": "<p>The monitor uses a 3.0 MHz Doppler probe to detect sounds. Results vary depending on the stage of pregnancy, your baby's position and other factors. A healthcare professional can help correctly identify the heartbeat.</p>"
+            "answer": "<p>Usually from around 12 weeks. Use plenty of gel, start low, move slowly and tilt the probe. Your baby's position and your placenta can make it harder. If you're worried about your baby, call your midwife right away instead of using the monitor.</p>"
+          }
+        },
+        "qa_own_pulse": {
+          "type": "qa",
+          "settings": {
+            "question": "Could it be my own heartbeat?",
+            "answer": "<p>Yes, it can happen. Yours is usually slower than your baby's. A number on the screen can't tell you your baby is well.</p>"
           }
         },
         "b1": {
@@ -441,12 +455,13 @@
           "type": "qa",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>We offer FREE standard shipping worldwide! Your order will be on its way to you soon, and you'll get a tracking email as soon as it ships.</p>"
+            "answer": "<p>Free shipping. Orders usually arrive in 6–10 business days, and we email tracking when yours ships.</p>"
           }
         }
       },
       "block_order": [
         "b0",
+        "qa_own_pulse",
         "b1",
         "b2",
         "b3",
@@ -478,7 +493,7 @@
         "style": "black",
         "heading": "Ready to feel closer?",
         "text": "Your baby, your moment, your pace.",
-        "button_label": "Feel closer today",
+        "button_label": "Get my SoftBeat",
         "note": "Free worldwide shipping · Easy 30-day refunds"
       }
     }
